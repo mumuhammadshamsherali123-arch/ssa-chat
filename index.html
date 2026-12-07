@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#075E54">
+<title>SSA</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#111b21;font-family:"Noto Nastaliq Urdu","Noto Naskh Arabic",system-ui,sans-serif;color:#111}
+body{display:flex;justify-content:center}
+#app{position:relative;width:100%;max-width:460px;height:100%;background:#fff;overflow:hidden}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;background:#fff}
+.scr.on{display:flex}
+.top{background:#075E54;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px;min-height:56px}
+.top h1,.top h2{margin:0;font-size:19px;font-weight:700;flex:1}
+.ib{background:none;border:0;color:inherit;font-size:20px;width:38px;height:38px;border-radius:50%;cursor:pointer}
+.ib:active{background:rgba(255,255,255,.18)}
+.av{width:42px;height:42px;border-radius:50%;background:#128C7E;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;flex:none;font-size:18px}
+.av img{width:100%;height:100%;object-fit:cover}
+.av.big{width:110px;height:110px;font-size:42px}
+.tabs{display:flex;background:#075E54}
+.tabs button{flex:1;background:none;border:0;color:#b5d8d3;padding:12px 4px;font:inherit;font-size:15px;border-bottom:3px solid transparent;cursor:pointer}
+.tabs button.on{color:#fff;border-bottom-color:#25D366}
+.list{flex:1;overflow-y:auto}
+.row{display:flex;gap:12px;align-items:center;padding:10px 14px;border-bottom:1px solid #f0f2f5;cursor:pointer}
+.row:active{background:#f5f6f6}
+.row .mid{flex:1;min-width:0}
+.row .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:13px;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.row .meta{font-size:11px;color:#667781;text-align:left;direction:ltr;min-width:48px}
+.badge{display:inline-block;background:#25D366;color:#fff;border-radius:11px;min-width:22px;padding:1px 6px;font-size:12px;text-align:center;margin-top:4px;direction:ltr}
+.fab{position:absolute;bottom:20px;left:20px;width:56px;height:56px;border-radius:16px;background:#00A884;color:#fff;border:0;font-size:24px;box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer;z-index:5}
+.empty{padding:40px 24px;text-align:center;color:#667781;line-height:2;font-size:14px}
+.pane{display:none;flex:1;flex-direction:column;min-height:0}.pane.on{display:flex}
+/* chat */
+#chatbg{flex:1;overflow-y:auto;padding:10px 10px 6px;background:#efeae2;background-image:radial-gradient(#d9d3c8 1px,transparent 1px);background-size:20px 20px;display:flex;flex-direction:column;gap:3px}
+.b{max-width:80%;padding:6px 9px 4px;border-radius:9px;font-size:15px;line-height:1.9;word-wrap:break-word;overflow-wrap:anywhere;box-shadow:0 1px 1px rgba(0,0,0,.12);position:relative;user-select:text}
+.b.me{align-self:flex-start;background:#d9fdd3;border-top-left-radius:2px}
+.b.th{align-self:flex-end;background:#fff;border-top-right-radius:2px}
+.b .tm{font-size:10px;color:#667781;direction:ltr;text-align:left;margin-top:-4px;display:flex;gap:4px;justify-content:flex-end}
+.b .tk{color:#8696a0}.b .tk.r{color:#34B7F1}
+.b img.pic{max-width:100%;border-radius:6px;display:block;margin-bottom:3px;cursor:pointer}
+.b .q{background:rgba(0,0,0,.07);border-right:4px solid #25D366;border-radius:5px;padding:2px 8px;font-size:12px;color:#444;margin-bottom:3px;line-height:1.7}
+.b.del{color:#8696a0;font-style:italic}
+.day{align-self:center;background:#fff;color:#54656f;font-size:12px;padding:2px 12px;border-radius:8px;margin:6px 0;box-shadow:0 1px 1px rgba(0,0,0,.1)}
+.callb{display:flex;gap:8px;align-items:center;min-width:170px}
+.callb button{background:#25D366;color:#fff;border:0;border-radius:16px;padding:4px 14px;font:inherit;font-size:13px;cursor:pointer}
+.inp{display:flex;gap:6px;align-items:flex-end;padding:6px 8px;background:#f0f2f5}
+.inp textarea{flex:1;border:0;border-radius:22px;padding:9px 14px;font:inherit;font-size:15px;resize:none;max-height:110px;outline:0;line-height:1.6}
+.send{width:46px;height:46px;border-radius:50%;background:#00A884;color:#fff;border:0;font-size:19px;cursor:pointer;flex:none}
+.pb{background:#f0f2f5;border:0;font-size:22px;width:38px;height:42px;cursor:pointer;flex:none}
+#replybar{display:none;background:#e9edef;padding:6px 12px;font-size:13px;border-right:4px solid #25D366;justify-content:space-between;align-items:center}
+#emo{display:none;background:#f0f2f5;padding:6px;flex-wrap:wrap;gap:2px;max-height:130px;overflow-y:auto}
+#emo span{font-size:24px;padding:3px 6px;cursor:pointer}
+#blockbar{display:none;background:#fff3cd;color:#664d03;padding:8px 14px;font-size:13px;text-align:center}
+/* auth */
+.form{padding:20px 22px;overflow-y:auto;flex:1}
+.form label{display:block;font-size:12px;font-weight:700;color:#444;margin:12px 0 4px}
+.form input,.form select,.form textarea,.mdl input,.mdl textarea,.mdl select{width:100%;border:1px solid #cfd6da;border-radius:12px;padding:11px 12px;font:inherit;font-size:15px;background:#fff;outline:0}
+.form input:focus,.mdl input:focus{border-color:#075E54}
+.ph{display:flex;gap:6px;direction:ltr}.ph select{width:128px}.ph input{text-align:left}
+.btn{display:block;width:100%;background:#00A884;color:#fff;border:0;border-radius:12px;padding:13px;font:inherit;font-size:16px;font-weight:700;margin-top:18px;cursor:pointer}
+.btn.red{background:#d32f2f}.btn.gray{background:#e9edef;color:#111}
+.btn:disabled{opacity:.6}
+.lnk{text-align:center;margin-top:14px;color:#075E54;font-size:14px;cursor:pointer}
+.err{color:#d32f2f;font-size:13px;min-height:20px;margin-top:8px;text-align:center}
+/* settings */
+.sec{padding:6px 0}
+.it{display:flex;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid #f4f5f6;cursor:pointer}
+.it .ic{width:36px;height:36px;border-radius:50%;background:#e7f5f2;color:#075E54;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.it .tx{flex:1}.it .tx b{font-size:14px;display:block}.it .tx small{color:#667781;font-size:12px}
+.it select{width:auto;padding:5px;border-radius:8px;border:1px solid #cfd6da;font:inherit;font-size:13px}
+.it input[type=checkbox]{width:20px;height:20px;accent-color:#075E54}
+/* modal */
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:30}
+.ov.on{display:flex}
+.mdl{background:#fff;border-radius:16px;padding:18px;width:100%;max-width:360px;max-height:90%;overflow-y:auto}
+.mdl h3{margin:0 0 10px;font-size:16px;color:#075E54}
+.sheet{display:flex;flex-direction:column;gap:2px}
+.sheet button{background:none;border:0;padding:12px 8px;font:inherit;font-size:15px;text-align:right;cursor:pointer;border-radius:8px}
+.sheet button:active{background:#f0f2f5}
+#toast{position:absolute;top:70px;left:50%;transform:translateX(-50%);background:rgba(17,27,33,.92);color:#fff;padding:8px 16px;border-radius:20px;font-size:13px;z-index:60;display:none;max-width:90%;text-align:center}
+#inc{position:absolute;top:0;left:0;right:0;background:#075E54;color:#fff;padding:12px 14px;display:none;align-items:center;gap:10px;z-index:50}
+#inc button{border:0;border-radius:18px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+/* status viewer */
+#sv{background:#000;z-index:40}
+#sv .bars{display:flex;gap:3px;padding:10px 10px 4px}
+#sv .bars i{flex:1;height:3px;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}
+#sv .bars i b{display:block;height:100%;width:0;background:#fff}
+#svc{flex:1;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;text-align:center;padding:24px;line-height:2;word-break:break-word}
+#svc img{max-width:100%;max-height:100%}
+#room{background:#000;z-index:45}
+#jit{flex:1}
+.sw{display:flex;gap:8px;margin:8px 0}.sw i{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid transparent}.sw i.on{border-color:#111}
+.stc{border:3px solid #25D366;padding:2px;border-radius:50%}
+.stc.gr{border-color:#ccc}
+</style>
+</head>
+<body>
+<div id="app">
+<div id="toast"></div>
+<div id="inc"><div class="av" id="incav"></div><div style="flex:1"><b id="incn"></b><div style="font-size:12px" id="inck"></div></div><button id="incy" style="background:#25D366;color:#fff">جواب دیں</button><button id="incn2" style="background:#d32f2f;color:#fff">رد کریں</button></div>
+
+<!-- AUTH -->
+<div class="scr" id="auth">
+ <div style="text-align:center;padding:26px 0 0">
+  <img src="icon-192.png" width="84" height="84" style="border-radius:22px" alt="SSA">
+  <h1 style="margin:8px 0 0;color:#075E54;font-size:24px">SSA</h1>
+  <div style="font-size:12px;color:#667781">بنانے والا: شمشیر أسلم</div>
+ </div>
+ <div class="form">
+  <div style="display:flex;justify-content:center;margin:6px 0 0" id="dpwrap">
+   <label style="cursor:pointer;position:relative"><div class="av big" id="regdp" style="background:#e9edef;color:#8696a0;font-size:32px">📷</div><input type="file" id="regdpin" accept="image/*" hidden></label>
+  </div>
+  <div id="regonly"><label>آپ کا نام</label><input id="rname" maxlength="40" placeholder="مثلاً: محمد احمد" autocomplete="name"></div>
+  <label>ملک اور فون نمبر</label>
+  <div class="ph"><select id="cc"></select><input id="phone" type="tel" inputmode="tel" placeholder="9876543210" autocomplete="tel-national"></div>
+  <label>پاس ورڈ</label><input id="pw" type="password" placeholder="کم از کم 6 حروف" autocomplete="current-password" style="direction:ltr;text-align:left">
+  <div class="err" id="autherr"></div>
+  <button class="btn" id="authbtn">شروع کریں</button>
+  <div class="lnk" id="authsw"></div>
+  <div style="font-size:11px;color:#8696a0;text-align:center;margin-top:16px;line-height:1.8">پاس ورڈ یاد رکھیں۔ بھول جانے پر ابھی ریکوری کی سہولت نہیں ہے۔</div>
+ </div>
+</div>
+
+<!-- HOME -->
+<div class="scr" id="home">
+ <div class="top"><h1>SSA</h1><button class="ib" id="hsearch">🔍</button><button class="ib" id="hset">⚙️</button></div>
+ <div class="tabs"><button data-t="chats" class="on">چیٹس</button><button data-t="status">اسٹیٹس</button><button data-t="calls">کالز</button></div>
+ <div id="searchbar" style="display:none;padding:8px;background:#f0f2f5"><input id="q" placeholder="تلاش کریں…" style="width:100%;border:0;border-radius:20px;padding:9px 14px;font:inherit;outline:0"></div>
+ <div class="pane on" id="p-chats"><div class="list" id="chatlist"></div><button class="fab" id="newchat">💬</button></div>
+ <div class="pane" id="p-status"><div class="list" id="statuslist"></div><button class="fab" id="newstatus">✏️</button></div>
+ <div class="pane" id="p-calls"><div class="list" id="calllist"></div></div>
+</div>
+
+<!-- CHAT -->
+<div class="scr" id="chat">
+ <div class="top" style="padding:6px 6px">
+  <button class="ib" id="cback">➡️</button>
+  <div class="av" id="cav" style="width:38px;height:38px;cursor:pointer"></div>
+  <div style="flex:1;min-width:0;cursor:pointer" id="chead"><div id="cname" style="font-weight:700;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div><div id="cst" style="font-size:11px;color:#c8e6e1"></div></div>
+  <button class="ib" id="cvid">📹</button><button class="ib" id="caud">📞</button><button class="ib" id="cmenu">⋮</button>
+ </div>
+ <div id="chatbg"></div>
+ <div id="blockbar"></div>
+ <div id="replybar"><span id="rtxt"></span><button class="ib" style="color:#333;width:28px;height:28px;font-size:16px" id="rx">✖</button></div>
+ <div id="emo"></div>
+ <div class="inp" id="inpbar"><button class="pb" id="emob">😊</button><textarea id="msg" rows="1" placeholder="پیغام لکھیں"></textarea><button class="pb" id="attb">📎</button><button class="send" id="sendb">➤</button><input type="file" id="attin" accept="image/*" hidden></div>
+</div>
+
+<!-- SETTINGS (single scrolling screen with sub-views) -->
+<div class="scr" id="settings">
+ <div class="top"><button class="ib" data-back>➡️</button><h2 id="settitle">سیٹنگز</h2></div>
+ <div class="list" id="setbody"></div>
+</div>
+
+<!-- STATUS VIEWER -->
+<div class="scr" id="sv">
+ <div class="bars" id="svbars"></div>
+ <div style="display:flex;align-items:center;gap:10px;padding:6px 12px;color:#fff"><button class="ib" id="svx">✖</button><div class="av" id="svav" style="width:36px;height:36px"></div><div style="flex:1"><b id="svn"></b><div style="font-size:11px;opacity:.8" id="svt"></div></div><button class="ib" id="svdel" style="display:none">🗑️</button></div>
+ <div id="svc"></div>
+</div>
+
+<!-- CALL ROOM -->
+<div class="scr" id="room">
+ <div class="top" style="min-height:46px;padding:4px 10px"><b style="flex:1" id="roomt">کال</b><button class="btn red" id="hang" style="width:auto;margin:0;padding:7px 16px;font-size:14px">کال ختم</button></div>
+ <div id="jit"></div>
+</div>
+
+<div class="ov" id="ov"><div class="mdl" id="mdl"></div></div>
+</div>
+<script>
+"use strict";
+var API=(function(){try{return localStorage.getItem("ssa_api")||""}catch(e){return ""}})()||"https://ssa-chat-api.onrender.com";
+var MEET_API="https://sf-noor-meet-api.onrender.com",JAAS="vpaas-magic-cookie-fcc2acd5b55c4eb4acb4d4dd13f929ba";
+var $=function(i){return document.getElementById(i)};
+var S={token:null,me:null,privacy:{},chats:[],cur:null,msgs:[],reply:null,tab:"chats",nav:[],typingT:{},lastTyping:0,es:null,statuses:null,peers:{}};
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var tt;function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(tt);tt=setTimeout(function(){t.style.display="none"},2600)}
+function hm(ts){var d=new Date(ts);return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)}
+function dayLabel(ts){var d=new Date(ts),n=new Date(),y=new Date(n.getTime()-864e5);var s=function(a,b){return a.toDateString()===b.toDateString()};if(s(d,n))return"آج";if(s(d,y))return"کل";return d.getDate()+"/"+(d.getMonth()+1)+"/"+d.getFullYear()}
+function seenText(u){if(!u)return"";if(u.online)return"آن لائن";if(u.hiddenSeen||!u.seen)return"";var d=new Date(u.seen);return"آخری بار "+dayLabel(u.seen)+" "+hm(u.seen)}
+function avatar(el,u){el.innerHTML="";if(u&&u.dp){var i=new Image();i.src=u.dp;i.alt="";el.appendChild(i)}else el.textContent=(u&&u.name||"؟").trim().charAt(0)||"؟"}
+function avHtml(u,sz){var s=sz?'style="width:'+sz+'px;height:'+sz+'px"':"";return '<div class="av" '+s+'>'+(u&&u.dp?'<img src="'+esc(u.dp)+'" alt="">':esc((u&&u.name||"؟").trim().charAt(0)||"؟"))+'</div>'}
+var CC=[["+91","🇮🇳 +91 بھارت"],["+92","🇵🇰 +92 پاکستان"],["+977","🇳🇵 +977 نیپال"],["+966","🇸🇦 +966 سعودی"],["+971","🇦🇪 +971 امارات"],["+974","🇶🇦 +974 قطر"],["+965","🇰🇼 +965 کویت"],["+968","🇴🇲 +968 عمان"],["+973","🇧🇭 +973 بحرین"],["+44","🇬🇧 +44 برطانیہ"],["+1","🇺🇸 +1 امریکہ/کینیڈا"],["+880","🇧🇩 +880 بنگلہ دیش"],["+90","🇹🇷 +90 ترکی"],["+60","🇲🇾 +60 ملائیشیا"],["+62","🇮🇩 +62 انڈونیشیا"],["+27","🇿🇦 +27 جنوبی افریقہ"],["+49","🇩🇪 +49 جرمنی"],["+33","🇫🇷 +33 فرانس"],["+61","🇦🇺 +61 آسٹریلیا"]];
+function ccOpts(){return CC.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join("")}
+function fullPhone(cc,num){num=String(num||"").replace(/[^\d]/g,"").replace(/^0+/,"");return cc+num}
+
+/* ---------- api ---------- */
+function api(path,body,opt){opt=opt||{};var h={"Content-Type":"application/json"};if(S.token)h.Authorization="Bearer "+S.token;
+ var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},opt.timeout||45000);
+ return fetch(API+path,{method:body!==undefined?"POST":"GET",headers:h,body:body!==undefined?JSON.stringify(body):undefined,signal:ctl.signal}).then(function(r){clearTimeout(to);return r.json().catch(function(){return{}}).then(function(d){if(r.status===401&&S.token&&!opt.noauth){doLogout(true);throw new Error("auth")}if(!r.ok)throw new Error(d.error||"خرابی");return d})},function(e){clearTimeout(to);throw new Error(e.name==="AbortError"?"سرور جواب نہیں دے رہا۔ دوبارہ کوشش کریں۔":"انٹرنیٹ یا سرور کا مسئلہ۔")})}
+
+/* ---------- navigation ---------- */
+function show(id){["auth","home","chat","settings","sv","room"].forEach(function(s){$(s).classList.toggle("on",s===id)})}
+function go(id){var cur=S.nav[S.nav.length-1];if(cur!==id)S.nav.push(id);show(id)}
+function back(){if($("ov").classList.contains("on")){closeM();return true}
+ var cur=S.nav[S.nav.length-1];
+ if(cur==="room"){return true}
+ if(cur==="settings"&&S.setStack&&S.setStack.length>1){S.setStack.pop();renderSet();return true}
+ if(S.nav.length>1){var was=S.nav.pop();if(was==="chat"){S.cur=null;S.reply=null;loadChats()}if(was==="sv")stopSv();show(S.nav[S.nav.length-1]);return true}
+ return false}
+window.ssaBack=function(){var r=back();return r};
+window.ssaInRoom=function(){return S.nav[S.nav.length-1]==="room"};
+window.ssaLeave=function(){hang()};
+history.pushState({a:1},"");window.addEventListener("popstate",function(){history.pushState({a:1},"");back()});
+function openM(html,onready){$("mdl").innerHTML=html;$("ov").classList.add("on");if(onready)onready()}
+function closeM(){$("ov").classList.remove("on");$("mdl").innerHTML=""}
+$("ov").addEventListener("click",function(e){if(e.target===this)closeM()});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-back]");if(b)back()});
+
+/* ---------- images ---------- */
+function compress(file,max,q){return new Promise(function(ok,no){var fr=new FileReader();fr.onerror=no;fr.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){var w=im.width,h=im.height,k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);var c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);ok(c.toDataURL("image/jpeg",q))};im.src=fr.result};fr.readAsDataURL(file)})}
+
+/* ---------- sound / notifications ---------- */
+var AC;function beep(){if(ls("ssa_sound")==="0")return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.value=.08;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.12)}catch(e){}}
+function notify(title,body){if(document.hidden&&"Notification" in window&&Notification.permission==="granted"&&ls("ssa_notif")!=="0"){try{new Notification(title,{body:body,icon:"icon-192.png"})}catch(e){}}}
+
+/* ---------- auth ---------- */
+var regMode=false,regDp="";
+function renderAuth(){$("regonly").style.display=regMode?"block":"none";$("dpwrap").style.display=regMode?"flex":"none";$("authbtn").textContent=regMode?"اکاؤنٹ بنائیں":"لاگ اِن";$("authsw").textContent=regMode?"پہلے سے اکاؤنٹ ہے؟ لاگ اِن کریں":"نیا ہیں؟ اکاؤنٹ بنائیں";$("autherr").textContent="";$("pw").autocomplete=regMode?"new-password":"current-password"}
+$("cc").innerHTML=ccOpts();$("cc").value=ls("ssa_cc")||"+91";
+$("authsw").onclick=function(){regMode=!regMode;renderAuth()};
+$("regdpin").onchange=function(){var f=this.files[0];if(!f)return;compress(f,256,.75).then(function(d){regDp=d;avatar($("regdp"),{dp:d})}).catch(function(){toast("تصویر نہیں کھلی")})};
+$("authbtn").onclick=function(){var b=this,err=$("autherr");err.textContent="";var num=$("phone").value.replace(/\D/g,"");
+ if(num.length<6)return err.textContent="فون نمبر درست لکھیں۔";
+ var body={phone:fullPhone($("cc").value,num),password:$("pw").value};
+ if(regMode){body.name=$("rname").value.trim();if(!body.name)return err.textContent="اپنا نام لکھیں۔";if(body.password.length<6)return err.textContent="پاس ورڈ کم از کم 6 حروف کا ہو۔";body.dp=regDp}
+ b.disabled=true;b.textContent="انتظار کریں… (سرور جاگ رہا ہو تو 1 منٹ لگ سکتا ہے)";
+ api(regMode?"/register":"/login",body,{timeout:70000,noauth:true}).then(function(d){ls("ssa_cc",$("cc").value);ls("ssa_token",d.token);S.token=d.token;S.me=d.me;S.privacy=d.privacy;start()}).catch(function(e){err.textContent=e.message}).then(function(){b.disabled=false;renderAuth()})};
+
+function doLogout(silent){var t=S.token;if(t&&!silent)api("/logout",{}).catch(function(){});ls("ssa_token",null);S.token=null;S.me=null;S.chats=[];S.cur=null;if(S.es){S.es.close();S.es=null}S.nav=[];$("pw").value="";regMode=false;renderAuth();show("auth");if(silent)toast("دوبارہ لاگ اِن کریں")}
+
+/* ---------- boot ---------- */
+function start(){S.nav=["home"];show("home");setTab("chats");loadChats();connect();
+ if("Notification" in window&&Notification.permission==="default"&&ls("ssa_notif")!=="0")setTimeout(function(){try{Notification.requestPermission()}catch(e){}},4000);
+ var m=location.hash.match(/call=([A-Z0-9-]{6,40})/);if(m){history.replaceState(null,"",location.pathname)}}
+function connect(){if(S.es)S.es.close();var es=new EventSource(API+"/stream?token="+encodeURIComponent(S.token));S.es=es;
+ es.addEventListener("hello",function(){loadChats();if(S.cur)loadMsgs(true)});
+ es.addEventListener("msg",function(e){var d=JSON.parse(e.data);onIncoming(d.m,d.from)});
+ es.addEventListener("ticks",function(e){var d=JSON.parse(e.data);S.msgs.forEach(function(m){if(d.ids.indexOf(m.id)>=0&&m.st<d.st)m.st=d.st});if(S.cur)renderMsgs();loadChats(true)});
+ es.addEventListener("deleted",function(e){var d=JSON.parse(e.data);S.msgs.forEach(function(m){if(m.id===d.id){m.del=1;m.body=""}});if(S.cur)renderMsgs();loadChats(true)});
+ es.addEventListener("typing",function(e){var d=JSON.parse(e.data);S.typingT[d.id]=Date.now();if(S.cur&&S.cur.id===d.id)updHead();setTimeout(function(){if(S.cur)updHead()},3200)});
+ es.addEventListener("presence",function(e){var d=JSON.parse(e.data);S.chats.forEach(function(c){if(c.user.id===d.id){c.user.online=d.online;if(d.seen)c.user.seen=d.seen}});if(S.cur&&S.cur.id===d.id){S.cur.online=d.online;if(d.seen)S.cur.seen=d.seen;updHead()}if(S.tab==="chats"&&S.nav[S.nav.length-1]==="home")renderChats()});
+}
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&S.token){loadChats(true);if(S.cur)loadMsgs(true)}});
+
+function onIncoming(m,from){beep();
+ var inChat=S.cur&&S.cur.id===m.a&&S.nav[S.nav.length-1]==="chat";
+ if(from)S.peers[from.id]=from;
+ if(inChat){S.msgs.push(m);renderMsgs();if(!document.hidden)api("/read",{peer:m.a}).catch(function(){})}
+ else notify(from?from.name:"SSA",m.type==="image"?"📷 تصویر":m.type==="call"?"📞 کال":m.body);
+ if(m.type==="call")incomingCall(m,from);
+ loadChats(true)}
+
+/* ---------- chats list ---------- */
+function preview(m){if(!m)return"";if(m.del)return"🚫 یہ پیغام مٹا دیا گیا";if(m.type==="image")return"📷 تصویر";if(m.type==="call"){var c=callOf(m);return(c.kind==="video"?"📹 ویڈیو کال":"📞 آواز کی کال")}return m.body}
+function tick(m){if(m.a!==S.me.id)return"";return '<span class="tk'+(m.st===2?" r":"")+'">'+(m.st>=1?"✓✓":"✓")+"</span>"}
+function loadChats(quiet){return api("/chats").then(function(d){S.chats=d.chats;S.chats.sort(function(a,b){return b.last.ts-a.last.ts});if(S.nav[S.nav.length-1]==="home"&&S.tab==="chats")renderChats();var n=S.chats.reduce(function(a,c){return a+c.unread},0);document.title=n?"("+n+") SSA":"SSA"}).catch(function(e){if(!quiet&&e.message!=="auth")toast(e.message)})}
+function renderChats(){var q=$("q").value.trim().toLowerCase();var L=S.chats.filter(function(c){return!q||c.user.name.toLowerCase().indexOf(q)>=0||c.user.phone.indexOf(q)>=0});
+ if(!L.length){$("chatlist").innerHTML='<div class="empty">'+(q?"کوئی نتیجہ نہیں ملا۔":"ابھی کوئی چیٹ نہیں۔<br>نیچے 💬 دبا کر کسی کا نمبر ڈالیں اور بات شروع کریں۔")+"</div>";return}
+ $("chatlist").innerHTML=L.map(function(c){var u=c.user;return '<div class="row" data-id="'+esc(u.id)+'">'+avHtml(u)+'<div class="mid"><div class="t">'+esc(u.name)+'</div><div class="s">'+tick(c.last)+" "+esc(preview(c.last))+'</div></div><div class="meta">'+hm(c.last.ts)+(c.unread?'<br><span class="badge">'+c.unread+"</span>":"")+"</div></div>"}).join("")}
+$("chatlist").onclick=function(e){var r=e.target.closest(".row");if(!r)return;var c=S.chats.filter(function(x){return x.user.id===r.dataset.id})[0];if(c)openChat(c.user)};
+$("hsearch").onclick=function(){var b=$("searchbar");b.style.display=b.style.display==="none"?"block":"none";if(b.style.display==="block")$("q").focus();else{$("q").value="";renderChats()}};
+$("q").oninput=renderChats;
+$("hset").onclick=function(){S.setStack=["main"];go("settings");renderSet()};
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){setTab(b.dataset.t)}});
+function setTab(t){S.tab=t;document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});["chats","status","calls"].forEach(function(x){$("p-"+x).classList.toggle("on",x===t)});if(t==="chats")renderChats();if(t==="status")loadStatuses();if(t==="calls")renderCalls()}
+
+/* ---------- new chat ---------- */
+$("newchat").onclick=function(){openM('<h3>نیا چیٹ</h3><div class="ph" style="margin:8px 0"><select id="ncc">'+ccOpts()+'</select><input id="nph" type="tel" placeholder="فون نمبر"></div><div class="err" id="nerr"></div><button class="btn" id="ngo">تلاش کریں</button>',function(){$("ncc").value=ls("ssa_cc")||"+91";$("nph").focus();$("ngo").onclick=function(){var num=$("nph").value.replace(/\D/g,"");if(num.length<6)return $("nerr").textContent="نمبر درست لکھیں۔";var b=this;b.disabled=true;api("/lookup?phone="+encodeURIComponent(fullPhone($("ncc").value,num))).then(function(d){closeM();if(d.user.id===S.me.id)return toast("یہ آپ کا اپنا نمبر ہے");openChat(d.user)}).catch(function(e){$("nerr").textContent=e.message}).then(function(){b.disabled=false})}})};
+
+/* ---------- chat ---------- */
+function openChat(u){S.cur=u;S.reply=null;S.msgs=[];$("msg").value="";$("replybar").style.display="none";$("emo").style.display="none";avatar($("cav"),u);$("cname").textContent=u.name;updHead();$("chatbg").innerHTML="";go("chat");loadMsgs();var c=S.chats.filter(function(x){return x.user.id===u.id})[0];if(c)c.unread=0}
+function updHead(){if(!S.cur)return;var t=S.typingT[S.cur.id]&&Date.now()-S.typingT[S.cur.id]<3000;$("cst").textContent=t?"ٹائپ کر رہے ہیں…":seenText(S.cur);var blk=S.cur.blocked;$("blockbar").style.display=blk?"block":"none";$("inpbar").style.display=blk?"none":"flex";if(blk)$("blockbar").innerHTML="آپ نے یہ نمبر بلاک کیا ہے۔ <a href='#' id='unb' style='color:#075E54;font-weight:700'>اَن بلاک کریں</a>";var ub=$("unb");if(ub)ub.onclick=function(e){e.preventDefault();doBlock(false)}}
+function loadMsgs(quiet){var peer=S.cur&&S.cur.id;if(!peer)return;api("/messages?peer="+encodeURIComponent(peer)).then(function(d){if(!S.cur||S.cur.id!==peer)return;S.msgs=d.messages;renderMsgs();api("/read",{peer:peer}).then(function(){loadChats(true)}).catch(function(){});api("/user?id="+encodeURIComponent(peer)).then(function(u){if(S.cur&&S.cur.id===peer){S.cur=u.user;avatar($("cav"),S.cur);$("cname").textContent=S.cur.name;updHead()}}).catch(function(){})}).catch(function(e){if(!quiet)toast(e.message)})}
+function callOf(m){try{return JSON.parse(m.body)}catch(e){return{room:"",kind:"video"}}}
+function renderMsgs(){var box=$("chatbg"),near=box.scrollHeight-box.scrollTop-box.clientHeight<140||!box.children.length;var h="",last="";
+ S.msgs.forEach(function(m){var d=dayLabel(m.ts);if(d!==last){h+='<div class="day">'+d+"</div>";last=d}var me=m.a===S.me.id;var inner="";
+  if(m.del)inner='<span>🚫 '+(me?"آپ نے یہ پیغام مٹا دیا":"یہ پیغام مٹا دیا گیا")+"</span>";
+  else{if(m.reply)inner+='<div class="q">'+esc(m.reply)+"</div>";
+   if(m.type==="image")inner+='<img class="pic" src="'+esc(m.body)+'" alt="">';
+   else if(m.type==="call"){var c=callOf(m);inner+='<div class="callb"><span>'+(c.kind==="video"?"📹 ویڈیو کال":"📞 آواز کی کال")+"</span>"+(Date.now()-m.ts<9e5?'<button data-room="'+esc(c.room)+'" data-kind="'+esc(c.kind)+'">شامل ہوں</button>':'<span style="font-size:11px;color:#8696a0">ختم</span>')+"</div>"}
+   else inner+=esc(m.body).replace(/\n/g,"<br>")}
+  h+='<div class="b '+(me?"me":"th")+(m.del?" del":"")+'" data-id="'+esc(m.id)+'">'+inner+'<div class="tm">'+tick(m)+"<span>"+hm(m.ts)+"</span></div></div>"});
+ box.innerHTML=h;if(near)box.scrollTop=box.scrollHeight}
+$("chatbg").onclick=function(e){var jb=e.target.closest("button[data-room]");if(jb){joinCall(jb.dataset.room,jb.dataset.kind,S.cur);return}var im=e.target.closest("img.pic");if(im){openM('<img src="'+im.src+'" style="width:100%;border-radius:8px" alt="">');return}var b=e.target.closest(".b");if(!b)return;var m=S.msgs.filter(function(x){return x.id===b.dataset.id})[0];if(!m)return;msgMenu(m)};
+function msgMenu(m){var me=m.a===S.me.id;var h='<div class="sheet">';if(!m.del){h+='<button data-a="reply">↩️ جواب دیں</button>';if(m.type==="text")h+='<button data-a="copy">📋 کاپی</button>'}h+='<button data-a="dme">🗑️ میرے لیے مٹائیں</button>';if(me&&!m.del)h+='<button data-a="dall">🗑️ سب کے لیے مٹائیں</button>';h+="</div>";
+ openM(h,function(){$("mdl").onclick=function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;closeM();
+  if(a==="reply"){S.reply=m.type==="image"?"📷 تصویر":m.type==="call"?"📞 کال":m.body.slice(0,80);$("rtxt").textContent=S.reply.slice(0,60);$("replybar").style.display="flex";$("msg").focus()}
+  if(a==="copy"){try{navigator.clipboard.writeText(m.body);toast("کاپی ہو گیا")}catch(x){toast("کاپی نہیں ہوا")}}
+  if(a==="dme")api("/delete",{id:m.id}).then(function(){S.msgs=S.msgs.filter(function(x){return x.id!==m.id});renderMsgs();loadChats(true)}).catch(function(e){toast(e.message)});
+  if(a==="dall")api("/delete",{id:m.id,all:true}).catch(function(e){toast(e.message)})}})}
+$("rx").onclick=function(){S.reply=null;$("replybar").style.display="none"};
+$("cback").onclick=back;
+$("chead").onclick=$("cav").onclick=function(){if(!S.cur)return;var u=S.cur;openM('<div style="text-align:center">'+avHtml(u,110).replace('class="av"','class="av big" style="margin:0 auto 10px"')+'<h3 style="margin:6px 0">'+esc(u.name)+'</h3><div dir="ltr" style="color:#075E54;font-weight:700">'+esc(u.phone)+'</div><p style="color:#444;font-size:14px;line-height:1.9">'+esc(u.about)+"</p></div>")};
+$("cmenu").onclick=function(){openM('<div class="sheet"><button data-a="clear">🧹 چیٹ صاف کریں</button><button data-a="block">'+(S.cur.blocked?"✅ اَن بلاک کریں":"🚫 بلاک کریں")+"</button></div>",function(){$("mdl").onclick=function(e){var b=e.target.closest("button");if(!b)return;closeM();if(b.dataset.a==="clear"){if(confirm("اس چیٹ کے تمام پیغامات آپ کے لیے مٹا دیں؟"))api("/clear",{peer:S.cur.id}).then(function(){S.msgs=[];renderMsgs();loadChats(true)}).catch(function(e){toast(e.message)})}else doBlock(!S.cur.blocked)}})};
+function doBlock(on){if(on&&!confirm("اس نمبر کو بلاک کریں؟ وہ آپ کو پیغام یا کال نہیں کر سکے گا۔"))return;api("/block",{id:S.cur.id,on:on}).then(function(){S.cur.blocked=on;updHead();loadChats(true);toast(on?"بلاک ہو گیا":"اَن بلاک ہو گیا")}).catch(function(e){toast(e.message)})}
+var EMO="😀 😂 🤣 😊 😍 🥰 😘 😎 🤔 😢 😭 😡 👍 👎 🙏 🤲 ❤️ 💚 🌙 ⭐ 🕌 📿 🤝 👏 🎉 🔥 ✅ ❌ 😴 🤗 😇 🥺 💐 🌹 ☕ 🎁 📞 ⏰ ✨ 💯".split(" ");
+$("emo").innerHTML=EMO.map(function(e){return"<span>"+e+"</span>"}).join("");
+$("emo").onclick=function(e){if(e.target.tagName==="SPAN"){var t=$("msg");t.value+=e.target.textContent;t.focus()}};
+$("emob").onclick=function(){var e=$("emo");e.style.display=e.style.display==="flex"?"none":"flex"};
+$("msg").oninput=function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,110)+"px";var t=Date.now();if(S.cur&&t-S.lastTyping>2500){S.lastTyping=t;api("/typing",{to:S.cur.id}).catch(function(){})}};
+function sendMsg(type,body){if(!S.cur)return Promise.resolve();var tmp={id:"t"+Date.now(),a:S.me.id,b:S.cur.id,type:type,body:body,ts:Date.now(),st:0,del:0,reply:S.reply||""};S.msgs.push(tmp);renderMsgs();var rp=S.reply;S.reply=null;$("replybar").style.display="none";
+ return api("/send",{to:S.cur.id,type:type,body:body,reply:rp||""}).then(function(d){var i=S.msgs.indexOf(tmp);if(i>=0)S.msgs[i]=d.m;renderMsgs();loadChats(true);return d.m}).catch(function(e){S.msgs=S.msgs.filter(function(x){return x!==tmp});renderMsgs();toast(e.message);throw e})}
+function doSend(){var t=$("msg").value.trim();if(!t)return;$("msg").value="";$("msg").style.height="auto";sendMsg("text",t).catch(function(){$("msg").value=t})}
+$("sendb").onclick=doSend;
+$("msg").onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();doSend()}};
+$("attb").onclick=function(){$("attin").click()};
+$("attin").onchange=function(){var f=this.files[0];this.value="";if(!f)return;toast("تصویر تیار ہو رہی ہے…");compress(f,1024,.7).then(function(d){return sendMsg("image",d)}).catch(function(e){if(e&&e.message&&e.message!=="auth")toast(e.message)})};
+
+/* ---------- calls ---------- */
+function callLog(){try{return JSON.parse(ls("ssa_calls")||"[]")}catch(e){return[]}}
+function addCall(u,dir,kind){var l=callLog();l.unshift({id:u.id,name:u.name,dp:u.dp||"",dir:dir,kind:kind,ts:Date.now()});ls("ssa_calls",JSON.stringify(l.slice(0,60)))}
+function renderCalls(){var l=callLog();if(!l.length){$("calllist").innerHTML='<div class="empty">کوئی کال نہیں۔<br>کسی چیٹ میں 📞 یا 📹 دبا کر کال کریں۔</div>';return}
+ $("calllist").innerHTML=l.map(function(c,i){return '<div class="row" data-i="'+i+'">'+avHtml(c)+'<div class="mid"><div class="t">'+esc(c.name)+'</div><div class="s">'+(c.dir==="out"?"↗️ جانے والی":"↙️ آنے والی")+" · "+dayLabel(c.ts)+" "+hm(c.ts)+'</div></div><div style="font-size:20px">'+(c.kind==="video"?"📹":"📞")+"</div></div>"}).join("")}
+$("calllist").onclick=function(e){var r=e.target.closest(".row");if(!r)return;var c=callLog()[+r.dataset.i];if(!c)return;api("/user?id="+encodeURIComponent(c.id)).then(function(d){S.cur=d.user;startCall(c.kind)}).catch(function(x){toast(x.message)})};
+function newRoom(){var a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="SSA-";var r=crypto.getRandomValues(new Uint8Array(10));for(var i=0;i<10;i++)s+=a[r[i]%a.length];return s}
+function startCall(kind){if(!S.cur)return;if(S.cur.blocked)return toast("پہلے اَن بلاک کریں");var room=newRoom(),u=S.cur;
+ api("/send",{to:u.id,type:"call",body:JSON.stringify({room:room,kind:kind})}).then(function(d){S.msgs.push(d.m);if(S.nav[S.nav.length-1]==="chat")renderMsgs();addCall(u,"out",kind);openRoom(room,kind,u)}).catch(function(e){toast(e.message)})}
+$("cvid").onclick=function(){startCall("video")};$("caud").onclick=function(){startCall("audio")};
+function joinCall(room,kind,u){addCall(u,"in",kind);openRoom(room,kind,u)}
+var inc=null;
+function incomingCall(m,from){if(Date.now()-m.ts>6e4)return;inc={m:m,from:from};var c=callOf(m);avatar($("incav"),from);$("incn").textContent=from?from.name:"SSA";$("inck").textContent=c.kind==="video"?"ویڈیو کال آ رہی ہے…":"آواز کی کال آ رہی ہے…";$("inc").style.display="flex";clearInterval(window._ring);var n=0;window._ring=setInterval(function(){beep();if(++n>12)dismissInc()},1500);if(navigator.vibrate)navigator.vibrate([300,150,300])}
+function dismissInc(){clearInterval(window._ring);$("inc").style.display="none";inc=null}
+$("incn2").onclick=dismissInc;
+$("incy").onclick=function(){if(!inc)return;var c=callOf(inc.m),f=inc.from||{id:inc.m.a,name:"SSA",dp:""};dismissInc();joinCall(c.room,c.kind,f)};
+var jit=null;
+function loadJitsi(){return new Promise(function(ok,no){if(window.JitsiMeetExternalAPI)return ok();var s=document.createElement("script");s.src="https://8x8.vc/"+JAAS+"/external_api.js";s.onload=ok;s.onerror=function(){no(new Error("کال سروس لوڈ نہیں ہوئی"))};document.head.appendChild(s)})}
+function openRoom(room,kind,u){toast("کال جڑ رہی ہے…");
+ fetch(MEET_API+"/token",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({room:room,name:S.me.name})}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(t){return loadJitsi().then(function(){return t})}).then(function(t){
+  S.nav.push("room");show("room");$("roomt").textContent=(u&&u.name)||"کال";$("jit").innerHTML="";
+  jit=new JitsiMeetExternalAPI("8x8.vc",{roomName:JAAS+"/"+room,jwt:t.jwt,parentNode:$("jit"),width:"100%",height:"100%",userInfo:{displayName:S.me.name},
+   configOverwrite:{prejoinPageEnabled:false,disableDeepLinking:true,startWithVideoMuted:kind!=="video",startWithAudioMuted:false,disableInviteFunctions:true,toolbarButtons:["microphone","camera","chat","tileview","hangup"]},
+   interfaceConfigOverwrite:{MOBILE_APP_PROMO:false,SHOW_JITSI_WATERMARK:false,SHOW_BRAND_WATERMARK:false}});
+  jit.addListener("readyToClose",hang)}).catch(function(e){toast("کال شروع نہیں ہو سکی۔ سرور جاگ رہا ہو تو 1 منٹ بعد کوشش کریں۔")})}
+function hang(){try{if(jit)jit.dispose()}catch(e){}jit=null;$("jit").innerHTML="";if(S.nav[S.nav.length-1]==="room"){S.nav.pop();show(S.nav[S.nav.length-1])}}
+$("hang").onclick=hang;
+
+/* ---------- status ---------- */
+var SVCOL=["#075E54","#128C7E","#6a1b9a","#c62828","#1565c0","#ef6c00","#37474f"];
+function loadStatuses(){api("/statuses").then(function(d){S.statuses=d;renderStatus()}).catch(function(e){if(e.message!=="auth")toast(e.message)})}
+function renderStatus(){var d=S.statuses;if(!d)return;var h='<div class="row" id="mystat">'+'<div class="'+(d.mine.length?"stc":"")+'">'+avHtml(S.me)+'</div><div class="mid"><div class="t">میرا اسٹیٹس</div><div class="s">'+(d.mine.length?d.mine.length+" اسٹیٹس · دیکھنے کے لیے دبائیں":"اسٹیٹس لگانے کے لیے ✏️ دبائیں")+"</div></div></div>";
+ if(d.others.length){h+='<div style="padding:8px 16px;font-size:12px;color:#667781;background:#f7f8f8">حالیہ اپڈیٹس</div>';h+=d.others.map(function(o,i){var last=o.items[o.items.length-1];return '<div class="row" data-o="'+i+'"><div class="stc">'+avHtml(o.user)+'</div><div class="mid"><div class="t">'+esc(o.user.name)+'</div><div class="s">'+dayLabel(last.ts)+" "+hm(last.ts)+"</div></div></div>"}).join("")}
+ else h+='<div class="empty">آپ کے رابطوں کا کوئی اسٹیٹس نہیں۔<br>(صرف وہ لوگ جن سے چیٹ ہو چکی ہے)</div>';$("statuslist").innerHTML=h}
+$("statuslist").onclick=function(e){var r=e.target.closest(".row");if(!r)return;var d=S.statuses;if(r.id==="mystat"){if(d.mine.length)viewStatus(S.me,d.mine,true);else addStatus()}else if(r.dataset.o!==undefined){var o=d.others[+r.dataset.o];viewStatus(o.user,o.items,false)}};
+$("newstatus").onclick=addStatus;
+function addStatus(){var col=SVCOL[0],img="";openM('<h3>نیا اسٹیٹس</h3><textarea id="stt" rows="4" maxlength="700" placeholder="کچھ لکھیں…" style="direction:rtl"></textarea><div class="sw" id="stsw">'+SVCOL.map(function(c,i){return '<i data-c="'+c+'" class="'+(i?"":"on")+'" style="background:'+c+'"></i>'}).join("")+'</div><button class="btn gray" id="stimg" style="margin-top:6px">📷 تصویر چنیں</button><input type="file" id="stfile" accept="image/*" hidden><div id="stprev"></div><div class="err" id="sterr"></div><button class="btn" id="stgo">لگائیں</button>',function(){
+ $("stsw").onclick=function(e){var i=e.target.closest("i");if(!i)return;col=i.dataset.c;this.querySelectorAll("i").forEach(function(x){x.classList.toggle("on",x===i)})};
+ $("stimg").onclick=function(){$("stfile").click()};$("stfile").onchange=function(){var f=this.files[0];if(!f)return;compress(f,900,.65).then(function(d){img=d;$("stprev").innerHTML='<img src="'+d+'" style="width:100%;border-radius:8px;margin-top:8px" alt="">'}).catch(function(){toast("تصویر نہیں کھلی")})};
+ $("stgo").onclick=function(){var b=this;b.disabled=true;api("/status",{text:$("stt").value,img:img,bg:col}).then(function(){closeM();toast("اسٹیٹس لگ گیا");loadStatuses()}).catch(function(e){$("sterr").textContent=e.message}).then(function(){b.disabled=false})}})}
+var sv={t:null,i:0,items:[],mine:false,user:null};
+function viewStatus(u,items,mine){sv={t:null,i:0,items:items,mine:mine,user:u};avatar($("svav"),u);$("svn").textContent=mine?"میرا اسٹیٹس":u.name;$("svdel").style.display=mine?"block":"none";$("svbars").innerHTML=items.map(function(){return"<i><b></b></i>"}).join("");go("sv");playSv()}
+function playSv(){clearTimeout(sv.t);var it=sv.items[sv.i];if(!it)return back();$("svt").textContent=dayLabel(it.ts)+" "+hm(it.ts);var c=$("svc");c.style.background=it.img?"#000":it.bg;c.innerHTML=it.img?'<img src="'+esc(it.img)+'" alt="">'+(it.text?'<div style="position:absolute;bottom:30px;left:0;right:0;font-size:17px;padding:0 20px;text-shadow:0 1px 3px #000">'+esc(it.text)+"</div>":""):esc(it.text);
+ var bars=$("svbars").children;for(var i=0;i<bars.length;i++){var b=bars[i].firstChild;b.style.transition="none";b.style.width=i<sv.i?"100%":"0"}
+ var cur=bars[sv.i].firstChild;setTimeout(function(){cur.style.transition="width 5s linear";cur.style.width="100%"},30);sv.t=setTimeout(function(){sv.i++;playSv()},5000)}
+function stopSv(){clearTimeout(sv.t)}
+$("svc").onclick=function(e){var r=this.getBoundingClientRect();if(e.clientX<r.left+r.width/2){sv.i=Math.min(sv.items.length-1,sv.i+1)}else{sv.i=Math.max(0,sv.i-1)}playSv()};
+$("svx").onclick=back;
+$("svdel").onclick=function(){var it=sv.items[sv.i];if(!it||!confirm("یہ اسٹیٹس مٹا دیں؟"))return;stopSv();api("/status/delete",{id:it.id}).then(function(){back();loadStatuses()}).catch(function(e){toast(e.message)})};
+
+/* ---------- settings ---------- */
+var TITLES={main:"سیٹنگز",profile:"پروفائل",privacy:"پرائیویسی",blocked:"بلاک شدہ نمبرز",chats:"چیٹس",about:"ایپ کی معلومات",account:"اکاؤنٹ"};
+function it(ic,t,sub,id){return '<div class="it" data-s="'+id+'"><div class="ic">'+ic+'</div><div class="tx"><b>'+t+"</b><small>"+sub+"</small></div></div>"}
+function renderSet(){var v=S.setStack[S.setStack.length-1];$("settitle").textContent=TITLES[v]||"سیٹنگز";var b=$("setbody");
+ if(v==="main"){b.innerHTML='<div class="row" data-s="profile" style="padding:16px">'+avHtml(S.me,64)+'<div class="mid"><div class="t" style="font-size:17px">'+esc(S.me.name)+'</div><div class="s">'+esc(S.me.about)+'</div><div class="s" dir="ltr" style="text-align:right;color:#075E54">'+esc(S.me.phone)+"</div></div></div><div class=sec>"+it("🔒","پرائیویسی","لاسٹ سین، DP، بائیو، ریڈ رسیپٹس","privacy")+it("🚫","بلاک شدہ نمبرز","بلاک لسٹ دیکھیں اور بدلیں","blocked")+it("💬","چیٹس","آواز، نوٹیفکیشن، تمام چیٹس صاف کریں","chats")+it("👤","اکاؤنٹ","لاگ آؤٹ، اکاؤنٹ ڈیلیٹ","account")+it("ℹ️","ایپ کی معلومات","SSA - شمشیر أسلم","about")+'</div><div style="text-align:center;padding:24px;background:#f7f8f8"><div style="font-size:12px;color:#8696a0">from</div><div style="font-weight:800;color:#075E54;letter-spacing:1px">SHAMSHER ASLAM (شمشیر أسلم)</div></div>'}
+ else if(v==="profile"){b.innerHTML='<div class="form"><div style="display:flex;justify-content:center"><label style="cursor:pointer"><div class="av big" id="pdp">'+(S.me.dp?'<img src="'+esc(S.me.dp)+'" alt="">':esc(S.me.name.charAt(0)))+'</div><input type="file" id="pdpin" accept="image/*" hidden></label></div><div style="text-align:center;font-size:12px;color:#075E54;margin-top:6px">تصویر بدلنے کے لیے دبائیں</div><label>نام</label><input id="pn" maxlength="40" value="'+esc(S.me.name)+'"><label>بائیو</label><input id="pa" maxlength="140" value="'+esc(S.me.about)+'"><label>فون نمبر</label><input value="'+esc(S.me.phone)+'" disabled dir="ltr" style="text-align:left;background:#f4f5f6"><div class="err" id="perr"></div><button class="btn" id="psave">محفوظ کریں</button></div>';
+  var ndp=S.me.dp;$("pdpin").onchange=function(){var f=this.files[0];if(!f)return;compress(f,256,.75).then(function(d){ndp=d;avatar($("pdp"),{dp:d})}).catch(function(){toast("تصویر نہیں کھلی")})};
+  $("psave").onclick=function(){var bt=this;bt.disabled=true;api("/profile",{name:$("pn").value,about:$("pa").value,dp:ndp}).then(function(d){S.me=d.me;toast("محفوظ ہو گیا");S.setStack.pop();renderSet()}).catch(function(e){$("perr").textContent=e.message}).then(function(){bt.disabled=false})}}
+ else if(v==="privacy"){var p=S.privacy||{};var sel=function(id,val){return '<select id="'+id+'"><option value="everyone">سب</option><option value="contacts">میرے رابطے</option><option value="nobody">کوئی نہیں</option></select>'};
+  b.innerHTML='<div class="sec"><div class="it"><div class="tx"><b>لاسٹ سین اور آن لائن</b><small>کون دیکھ سکتا ہے</small></div>'+sel("pv1")+'</div><div class="it"><div class="tx"><b>پروفائل فوٹو</b><small>آپ کی DP کون دیکھے</small></div>'+sel("pv2")+'</div><div class="it"><div class="tx"><b>بائیو</b><small>آپ کا بائیو کون دیکھے</small></div>'+sel("pv3")+'</div><div class="it"><div class="tx"><b>ریڈ رسیپٹس (بلیو ٹِک)</b><small>بند کریں تو آپ دوسروں کے بھی نہیں دیکھ سکیں گے</small></div><input type="checkbox" id="pv4"></div></div><div class="empty" style="font-size:12px">"میرے رابطے" سے مراد وہ لوگ جن سے آپ کی چیٹ ہو چکی ہے۔</div>';
+  $("pv1").value=p.lastSeen||"everyone";$("pv2").value=p.dp||"everyone";$("pv3").value=p.about||"everyone";$("pv4").checked=p.readReceipts!==false;
+  var save=function(){api("/profile",{privacy:{lastSeen:$("pv1").value,dp:$("pv2").value,about:$("pv3").value,readReceipts:$("pv4").checked}}).then(function(d){S.privacy=d.privacy;toast("محفوظ ہو گیا")}).catch(function(e){toast(e.message)})};["pv1","pv2","pv3","pv4"].forEach(function(i){$(i).onchange=save})}
+ else if(v==="blocked"){b.innerHTML='<div class="empty">لوڈ ہو رہا ہے…</div>';api("/blocked").then(function(d){if(S.setStack[S.setStack.length-1]!=="blocked")return;b.innerHTML=d.users.length?d.users.map(function(u){return '<div class="row">'+avHtml(u)+'<div class="mid"><div class="t">'+esc(u.name)+'</div><div class="s" dir="ltr" style="text-align:right">'+esc(u.phone)+'</div></div><button class="btn gray" style="width:auto;margin:0;padding:6px 14px;font-size:13px" data-ub="'+esc(u.id)+'">اَن بلاک</button></div>'}).join(""):'<div class="empty">کوئی نمبر بلاک نہیں۔<br>کسی چیٹ کے ⋮ مینو سے بلاک کر سکتے ہیں۔</div>'}).catch(function(e){b.innerHTML='<div class="empty">'+esc(e.message)+"</div>"})}
+ else if(v==="chats"){b.innerHTML='<div class="sec"><div class="it"><div class="tx"><b>پیغام کی آواز</b><small>نیا پیغام آنے پر بیپ</small></div><input type="checkbox" id="cs1"></div><div class="it"><div class="tx"><b>نوٹیفکیشن</b><small>ایپ کھلی ہو مگر پس منظر میں</small></div><input type="checkbox" id="cs2"></div><div class="it" id="clrall"><div class="ic">🧹</div><div class="tx"><b style="color:#d32f2f">تمام چیٹس صاف کریں</b><small>آپ کے لیے تمام پیغامات مٹ جائیں گے</small></div></div></div>';
+  $("cs1").checked=ls("ssa_sound")!=="0";$("cs2").checked=ls("ssa_notif")!=="0";$("cs1").onchange=function(){ls("ssa_sound",this.checked?"1":"0")};$("cs2").onchange=function(){ls("ssa_notif",this.checked?"1":"0");if(this.checked&&"Notification" in window&&Notification.permission==="default")Notification.requestPermission()};
+  $("clrall").onclick=function(){if(confirm("تمام چیٹس صاف کر دیں؟ یہ واپس نہیں ہوگا۔"))api("/clear",{}).then(function(){S.chats=[];toast("تمام چیٹس صاف ہو گئیں")}).catch(function(e){toast(e.message)})}}
+ else if(v==="account"){b.innerHTML='<div class="form"><button class="btn gray" id="lo">لاگ آؤٹ</button><label style="margin-top:28px;color:#d32f2f">اکاؤنٹ ہمیشہ کے لیے ڈیلیٹ کریں</label><input id="dpw" type="password" placeholder="پاس ورڈ لکھیں" dir="ltr" style="text-align:left"><div class="err" id="derr"></div><button class="btn red" id="dacc" style="margin-top:6px">اکاؤنٹ ڈیلیٹ کریں</button><div style="font-size:12px;color:#667781;margin-top:10px;line-height:1.9">آپ کے تمام پیغامات، اسٹیٹس اور پروفائل مٹ جائیں گے۔</div></div>';
+  $("lo").onclick=function(){if(confirm("لاگ آؤٹ کریں؟"))doLogout()};
+  $("dacc").onclick=function(){if(!$("dpw").value)return $("derr").textContent="پاس ورڈ لکھیں۔";if(!confirm("آخری تصدیق: اکاؤنٹ ڈیلیٹ کر دیں؟"))return;api("/delete-account",{password:$("dpw").value}).then(function(){doLogout(true);toast("اکاؤنٹ ڈیلیٹ ہو گیا")}).catch(function(e){$("derr").textContent=e.message})}}
+ else if(v==="about"){b.innerHTML='<div style="text-align:center;padding:30px 20px"><img src="icon-192.png" width="96" height="96" style="border-radius:24px" alt="SSA"><h2 style="color:#075E54;margin:10px 0 2px">SSA</h2><div style="color:#667781;font-size:13px">ورژن 1.0</div><p style="line-height:2;font-size:14px;color:#333">اپنے لوگوں سے بات کرنے کی ایپ: پیغام، تصویر، اسٹیٹس، آواز اور ویڈیو کال۔<br>بنانے والا: <b>شمشیر أسلم</b></p><p style="font-size:12px;color:#8696a0;line-height:1.9">نوٹ: پیغامات ہماری سرور پر محفوظ ہوتے ہیں اور end-to-end encrypted نہیں ہیں۔</p></div>'}}
+$("setbody").onclick=function(e){var ub=e.target.closest("[data-ub]");if(ub){api("/block",{id:ub.dataset.ub,on:false}).then(function(){renderSet();loadChats(true)}).catch(function(x){toast(x.message)});return}var r=e.target.closest("[data-s]");if(!r)return;S.setStack.push(r.dataset.s);renderSet()};
+
+/* ---------- init ---------- */
+renderAuth();
+(function(){var t=ls("ssa_token");if(!t){show("auth");return}S.token=t;show("home");api("/me",undefined,{timeout:70000}).then(function(d){S.me=d.me;S.privacy=d.privacy;start()}).catch(function(e){if(e.message!=="auth"){toast("سرور جاگ رہا ہے… دوبارہ کوشش کریں");S.nav=["home"];setTimeout(function(){location.reload()},6000)}})})();
+if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+</script>
+</body>
+</html>
