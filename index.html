@@ -98,6 +98,57 @@ body{display:flex;justify-content:center}
 .sw{display:flex;gap:8px;margin:8px 0}.sw i{width:30px;height:30px;border-radius:50%;cursor:pointer;border:3px solid transparent}.sw i.on{border-color:#111}
 .stc{border:3px solid #25D366;padding:2px;border-radius:50%}
 .stc.gr{border-color:#ccc}
+
+.ov{z-index:70}
+.chips{display:flex;gap:8px;padding:8px 12px;overflow-x:auto;background:#fff}
+.chip{white-space:nowrap;border:1px solid #cfd6da;background:#fff;color:#444;border-radius:18px;padding:5px 14px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:#d9fdd3;border-color:#25D366;color:#075E54;font-weight:700}
+.sn{font-size:12px;font-weight:700;margin-bottom:1px}
+.sysb{align-self:center;background:rgba(255,255,255,.88);color:#54656f;font-size:12px;padding:3px 12px;border-radius:8px;margin:4px 0;text-align:center;max-width:90%;line-height:1.8}
+.rec{display:none;align-items:center;gap:10px;padding:8px 12px;flex:1;color:#333}
+.rec b{color:#d32f2f;direction:ltr}
+.fc{display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.06);border-radius:8px;padding:8px;min-width:180px}
+.fc a{color:inherit;text-decoration:none;flex:1;word-break:break-all;font-size:13px}
+audio{max-width:210px;height:38px}
+body.fs0 .b{font-size:13px}body.fs2 .b{font-size:18px}body.fs2 .row .t{font-size:17px}body.fs2 .row .s{font-size:15px}
+body.hc .row .s,body.hc .it .tx small,body.hc .b .tm{color:#111}
+body.rm *{transition:none!important;animation:none!important}
+html[dir=ltr] .b.me{align-self:flex-end;border-top-left-radius:9px;border-top-right-radius:2px}
+html[dir=ltr] .b.th{align-self:flex-start;border-top-right-radius:9px;border-top-left-radius:2px}
+html[dir=ltr] .fab{left:auto;right:20px}
+html[dir=ltr] .row .meta{text-align:right}
+html[dir=ltr] .b .q{border-right:0;border-left:4px solid #25D366}
+html[dir=ltr] .sheet button{text-align:left}
+html[dir=ltr] #replybar{border-right:0;border-left:4px solid #25D366}
+body.dark #app,body.dark .scr{background:#111b21;color:#e9edef}
+body.dark .top,body.dark .tabs{background:#1f2c34}
+body.dark .row{border-bottom-color:#202c33}
+body.dark .row:active{background:#202c33}
+body.dark .row .s,body.dark .row .meta,body.dark .empty{color:#8696a0}
+body.dark .form label{color:#c5ccd0}
+body.dark .form input,body.dark .form select,body.dark .form textarea,body.dark .mdl input,body.dark .mdl textarea,body.dark .mdl select,body.dark .it select{background:#202c33;color:#e9edef;border-color:#2a3942}
+body.dark .mdl{background:#233138;color:#e9edef}
+body.dark .mdl h3{color:#25D366}
+body.dark .it{border-bottom-color:#202c33}
+body.dark .it .ic{background:#1f3a35;color:#25D366}
+body.dark .it .tx small{color:#8696a0}
+body.dark .b.th{background:#202c33;color:#e9edef}
+body.dark .b.me{background:#005c4b;color:#e9edef}
+body.dark .b .tm{color:#aebac1}
+body.dark .inp,body.dark .pb,body.dark #emo,body.dark #replybar,body.dark .rec{background:#202c33;color:#e9edef}
+body.dark .inp textarea{background:#2a3942;color:#e9edef}
+body.dark .sheet button{color:#e9edef}
+body.dark .sheet button:active{background:#2a3942}
+body.dark .btn.gray{background:#2a3942;color:#e9edef}
+body.dark #searchbar,body.dark .chips{background:#111b21}
+body.dark #searchbar input{background:#202c33;color:#e9edef}
+body.dark .chip{background:#202c33;color:#c5ccd0;border-color:#2a3942}
+body.dark .chip.on{background:#005c4b;color:#fff;border-color:#005c4b}
+body.dark #chatbg{background-color:#0b141a;background-image:none}
+body.dark .day,body.dark .sysb{background:#202c33;color:#aebac1}
+body.dark .fc{background:rgba(255,255,255,.08)}
+body.dark .lnk{color:#25D366}
+body.dark .sw i.on{border-color:#fff}
 </style>
 </head>
 <body>
@@ -123,16 +174,17 @@ body{display:flex;justify-content:center}
   <div class="err" id="autherr"></div>
   <button class="btn" id="authbtn">شروع کریں</button>
   <div class="lnk" id="authsw"></div>
+  <div class="lnk" id="forgot" style="margin-top:8px;color:#667781">پاس ورڈ بھول گئے؟</div>
   <div style="font-size:11px;color:#8696a0;text-align:center;margin-top:16px;line-height:1.8">پاس ورڈ یاد رکھیں۔ بھول جانے پر ابھی ریکوری کی سہولت نہیں ہے۔</div>
  </div>
 </div>
 
 <!-- HOME -->
 <div class="scr" id="home">
- <div class="top"><h1>SSA</h1><button class="ib" id="hsearch">🔍</button><button class="ib" id="hset">⚙️</button></div>
+ <div class="top"><h1>SSA</h1><button class="ib" id="hsearch">🔍</button><button class="ib" id="hmenu">⋮</button></div>
  <div class="tabs"><button data-t="chats" class="on">چیٹس</button><button data-t="status">اسٹیٹس</button><button data-t="calls">کالز</button></div>
  <div id="searchbar" style="display:none;padding:8px;background:#f0f2f5"><input id="q" placeholder="تلاش کریں…" style="width:100%;border:0;border-radius:20px;padding:9px 14px;font:inherit;outline:0"></div>
- <div class="pane on" id="p-chats"><div class="list" id="chatlist"></div><button class="fab" id="newchat">💬</button></div>
+ <div class="pane on" id="p-chats"><div class="chips" id="chips"></div><div class="list" id="chatlist"></div><button class="fab" id="newchat">💬</button></div>
  <div class="pane" id="p-status"><div class="list" id="statuslist"></div><button class="fab" id="newstatus">✏️</button></div>
  <div class="pane" id="p-calls"><div class="list" id="calllist"></div></div>
 </div>
@@ -149,7 +201,7 @@ body{display:flex;justify-content:center}
  <div id="blockbar"></div>
  <div id="replybar"><span id="rtxt"></span><button class="ib" style="color:#333;width:28px;height:28px;font-size:16px" id="rx">✖</button></div>
  <div id="emo"></div>
- <div class="inp" id="inpbar"><button class="pb" id="emob">😊</button><textarea id="msg" rows="1" placeholder="پیغام لکھیں"></textarea><button class="pb" id="attb">📎</button><button class="send" id="sendb">➤</button><input type="file" id="attin" accept="image/*" hidden></div>
+ <div class="inp" id="inpbar"><button class="pb" id="emob">😊</button><div class="rec" id="recbar"><b id="rect">0:00</b><span style="flex:1">ریکارڈنگ ہو رہی ہے…</span><button class="ib" style="color:#555" id="recx">🗑️</button></div><textarea id="msg" rows="1" placeholder="پیغام لکھیں"></textarea><button class="pb" id="attb">📎</button><button class="pb" id="micb">🎤</button><button class="send" id="sendb" style="display:none">➤</button><input type="file" id="attin" accept="image/*" hidden><input type="file" id="docin" hidden></div>
 </div>
 
 <!-- SETTINGS (single scrolling screen with sub-views) -->
@@ -171,6 +223,7 @@ body{display:flex;justify-content:center}
  <div id="jit"></div>
 </div>
 
+<input type="file" id="gdpin" accept="image/*" hidden>
 <div class="ov" id="ov"><div class="mdl" id="mdl"></div></div>
 </div>
 <script>
@@ -178,7 +231,7 @@ body{display:flex;justify-content:center}
 var API=(function(){try{return localStorage.getItem("ssa_api")||""}catch(e){return ""}})()||"https://ssa-chat-api.onrender.com";
 var MEET_API="https://sf-noor-meet-api.onrender.com",JAAS="vpaas-magic-cookie-fcc2acd5b55c4eb4acb4d4dd13f929ba";
 var $=function(i){return document.getElementById(i)};
-var S={token:null,me:null,privacy:{},chats:[],cur:null,msgs:[],reply:null,tab:"chats",nav:[],typingT:{},lastTyping:0,es:null,statuses:null,peers:{}};
+var S={token:null,me:null,privacy:{},chats:[],cur:null,msgs:[],reply:null,tab:"chats",nav:[],typingT:{},lastTyping:0,es:null,statuses:null,peers:{},filter:"all",viewArch:false,lang:(function(){try{return localStorage.getItem("ssa_lang")||"ur"}catch(e){return"ur"}})(),names:{},disap:0};
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var tt;function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(tt);tt=setTimeout(function(){t.style.display="none"},2600)}
@@ -190,6 +243,18 @@ function avHtml(u,sz){var s=sz?'style="width:'+sz+'px;height:'+sz+'px"':"";retur
 var CC=[["+91","🇮🇳 +91 بھارت"],["+92","🇵🇰 +92 پاکستان"],["+977","🇳🇵 +977 نیپال"],["+966","🇸🇦 +966 سعودی"],["+971","🇦🇪 +971 امارات"],["+974","🇶🇦 +974 قطر"],["+965","🇰🇼 +965 کویت"],["+968","🇴🇲 +968 عمان"],["+973","🇧🇭 +973 بحرین"],["+44","🇬🇧 +44 برطانیہ"],["+1","🇺🇸 +1 امریکہ/کینیڈا"],["+880","🇧🇩 +880 بنگلہ دیش"],["+90","🇹🇷 +90 ترکی"],["+60","🇲🇾 +60 ملائیشیا"],["+62","🇮🇩 +62 انڈونیشیا"],["+27","🇿🇦 +27 جنوبی افریقہ"],["+49","🇩🇪 +49 جرمنی"],["+33","🇫🇷 +33 فرانس"],["+61","🇦🇺 +61 آسٹریلیا"]];
 function ccOpts(){return CC.map(function(c){return '<option value="'+c[0]+'">'+c[1]+'</option>'}).join("")}
 function fullPhone(cc,num){num=String(num||"").replace(/[^\d]/g,"").replace(/^0+/,"");return cc+num}
+
+/* ---------- i18n ---------- */
+var T={
+ur:{chats:"چیٹس",status:"اسٹیٹس",calls:"کالز",all:"سب",unread:"نہ پڑھے",fav:"پسندیدہ",groups:"گروپس",archived:"آرکائیو",newgroup:"نیا گروپ",newchat:"نیا چیٹ",starred:"ستارہ لگے پیغامات",readall:"سب پڑھے ہوئے کریں",settings:"سیٹنگز",search:"تلاش کریں…",ok:"ٹھیک ہے",cancel:"منسوخ",profile:"پروفائل",privacy:"پرائیویسی",privacy_s:"لاسٹ سین، DP، بائیو، ریڈ رسیپٹس",blocked:"بلاک شدہ نمبرز",blocked_s:"بلاک لسٹ دیکھیں اور بدلیں",starred_s:"آپ کے محفوظ کیے ہوئے پیغامات",chatsS:"چیٹس",chatsS_s:"تمام چیٹس صاف کریں",appearance:"ظاہری شکل",appearance_s:"تھیم، وال پیپر، فونٹ سائز",notif:"نوٹیفکیشن",notif_s:"پیغام کی آواز اور نوٹیفکیشن",storage:"اسٹوریج اور ڈیٹا",storage_s:"تصویر کا معیار، کیش",access:"رسائی",access_s:"بڑا فونٹ، زیادہ کنٹراسٹ",lang:"ایپ کی زبان",lang_s:"اردو، हिन्दी، English",help:"مدد اور رائے",help_s:"اکثر پوچھے جانے والے سوالات",invite:"دوست کو دعوت دیں",invite_s:"SSA کا لنک بھیجیں",update:"ایپ اپڈیٹ",update_s:"نیا ورژن ڈاؤن لوڈ کریں",account:"اکاؤنٹ",account_s:"پاس ورڈ، ریکوری کوڈ، لاگ آؤٹ",about:"ایپ کی معلومات",theme:"تھیم",light:"روشن",dark:"گہرا",auto:"خودکار",wall:"چیٹ کا وال پیپر",fsize:"فونٹ کا سائز",small:"چھوٹا",medium:"درمیانہ",large:"بڑا",hc:"زیادہ کنٹراسٹ",rm:"حرکت کم کریں",noarch:"کوئی آرکائیو چیٹ نہیں۔",nounread:"کوئی نہ پڑھی ہوئی چیٹ نہیں۔",nofav:"کوئی پسندیدہ چیٹ نہیں۔ چیٹ کو دیر تک دبا کر پسندیدہ بنائیں۔",nogrp:"کوئی گروپ نہیں۔ ⋮ مینو سے نیا گروپ بنائیں۔",empty:"ابھی کوئی چیٹ نہیں۔<br>نیچے 💬 دبا کر کسی کا نمبر ڈالیں اور بات شروع کریں۔"},
+hi:{chats:"चैट",status:"स्टेटस",calls:"कॉल",all:"सभी",unread:"अपठित",fav:"पसंदीदा",groups:"ग्रुप",archived:"आर्काइव",newgroup:"नया ग्रुप",newchat:"नई चैट",starred:"स्टार किए संदेश",readall:"सब पढ़ा हुआ करें",settings:"सेटिंग्स",search:"खोजें…",ok:"ठीक है",cancel:"रद्द करें",profile:"प्रोफ़ाइल",privacy:"प्राइवेसी",privacy_s:"लास्ट सीन, DP, बायो, रीड रिसीट",blocked:"ब्लॉक किए नंबर",blocked_s:"ब्लॉक सूची देखें और बदलें",starred_s:"आपके सहेजे हुए संदेश",chatsS:"चैट",chatsS_s:"सभी चैट साफ़ करें",appearance:"रूप-रंग",appearance_s:"थीम, वॉलपेपर, फ़ॉन्ट आकार",notif:"नोटिफ़िकेशन",notif_s:"संदेश की आवाज़ और नोटिफ़िकेशन",storage:"स्टोरेज और डेटा",storage_s:"फ़ोटो की क्वालिटी, कैश",access:"सुगम्यता",access_s:"बड़ा फ़ॉन्ट, ज़्यादा कंट्रास्ट",lang:"ऐप की भाषा",lang_s:"اردو, हिन्दी, English",help:"मदद और सुझाव",help_s:"अक्सर पूछे जाने वाले सवाल",invite:"दोस्त को बुलाएँ",invite_s:"SSA का लिंक भेजें",update:"ऐप अपडेट",update_s:"नया वर्ज़न डाउनलोड करें",account:"अकाउंट",account_s:"पासवर्ड, रिकवरी कोड, लॉगआउट",about:"ऐप की जानकारी",theme:"थीम",light:"हल्की",dark:"गहरी",auto:"अपने आप",wall:"चैट वॉलपेपर",fsize:"फ़ॉन्ट आकार",small:"छोटा",medium:"मध्यम",large:"बड़ा",hc:"ज़्यादा कंट्रास्ट",rm:"हलचल कम करें",noarch:"कोई आर्काइव चैट नहीं।",nounread:"कोई अपठित चैट नहीं।",nofav:"कोई पसंदीदा चैट नहीं। चैट को देर तक दबाकर पसंदीदा बनाएँ।",nogrp:"कोई ग्रुप नहीं। ⋮ मेनू से नया ग्रुप बनाएँ।",empty:"अभी कोई चैट नहीं।<br>नीचे 💬 दबाकर किसी का नंबर डालें और बात शुरू करें।"},
+en:{chats:"Chats",status:"Updates",calls:"Calls",all:"All",unread:"Unread",fav:"Favourites",groups:"Groups",archived:"Archived",newgroup:"New group",newchat:"New chat",starred:"Starred messages",readall:"Read all",settings:"Settings",search:"Search…",ok:"OK",cancel:"Cancel",profile:"Profile",privacy:"Privacy",privacy_s:"Last seen, profile photo, about, read receipts",blocked:"Blocked contacts",blocked_s:"View and change your block list",starred_s:"Messages you saved",chatsS:"Chats",chatsS_s:"Clear all chats",appearance:"Appearance",appearance_s:"Theme, wallpaper, font size",notif:"Notifications",notif_s:"Message sounds and notifications",storage:"Storage and data",storage_s:"Photo quality, cache",access:"Accessibility",access_s:"Larger text, higher contrast",lang:"App language",lang_s:"اردو, हिन्दी, English",help:"Help and feedback",help_s:"Frequently asked questions",invite:"Invite a friend",invite_s:"Share the SSA link",update:"App updates",update_s:"Download the latest version",account:"Account",account_s:"Password, recovery code, log out",about:"App info",theme:"Theme",light:"Light",dark:"Dark",auto:"Automatic",wall:"Chat wallpaper",fsize:"Font size",small:"Small",medium:"Medium",large:"Large",hc:"Higher contrast",rm:"Reduce motion",noarch:"No archived chats.",nounread:"No unread chats.",nofav:"No favourite chats. Long-press a chat to add it.",nogrp:"No groups yet. Create one from the ⋮ menu.",empty:"No chats yet.<br>Tap 💬 below, enter a number and start talking."}
+};
+function tr(k){var d=T[S.lang]||T.ur;return d[k]!==undefined?d[k]:(T.ur[k]!==undefined?T.ur[k]:k)}
+function applyLang(){var l=S.lang;document.documentElement.lang=l==="ur"?"ur":l;document.documentElement.dir=l==="ur"?"rtl":"ltr";
+ document.querySelectorAll(".tabs button").forEach(function(b){b.textContent=tr(b.dataset.t)});$("q").placeholder=tr("search");renderChips();if(S.me){renderChats();if(S.nav[S.nav.length-1]==="settings")renderSet()}}
+function applyTheme(){var m=ls("ssa_theme")||"auto",dk=m==="dark"||(m==="auto"&&window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches);var c=document.body.classList;c.toggle("dark",dk);c.remove("fs0","fs1","fs2");c.add("fs"+(ls("ssa_fs")||"1"));c.toggle("hc",ls("ssa_hc")==="1");c.toggle("rm",ls("ssa_rm")==="1");var mt=document.querySelector("meta[name=theme-color]");if(mt)mt.content=dk?"#1f2c34":"#075E54";applyWall()}
+function applyWall(){var w=ls("ssa_wall")||"",el=$("chatbg");el.style.backgroundColor=w;el.style.backgroundImage=w?"none":""}
 
 /* ---------- api ---------- */
 function api(path,body,opt){opt=opt||{};var h={"Content-Type":"application/json"};if(S.token)h.Authorization="Bearer "+S.token;
@@ -203,16 +268,19 @@ function back(){if($("ov").classList.contains("on")){closeM();return true}
  var cur=S.nav[S.nav.length-1];
  if(cur==="room"){return true}
  if(cur==="settings"&&S.setStack&&S.setStack.length>1){S.setStack.pop();renderSet();return true}
- if(S.nav.length>1){var was=S.nav.pop();if(was==="chat"){S.cur=null;S.reply=null;loadChats()}if(was==="sv")stopSv();show(S.nav[S.nav.length-1]);return true}
+ if(S.nav.length>1){var was=S.nav.pop();if(was==="chat"){stopRec(false);S.cur=null;S.reply=null;loadChats()}if(was==="sv")stopSv();show(S.nav[S.nav.length-1]);return true}
  return false}
 window.ssaBack=function(){var r=back();return r};
 window.ssaInRoom=function(){return S.nav[S.nav.length-1]==="room"};
 window.ssaLeave=function(){hang()};
 history.pushState({a:1},"");window.addEventListener("popstate",function(){history.pushState({a:1},"");back()});
-function openM(html,onready){$("mdl").innerHTML=html;$("ov").classList.add("on");if(onready)onready()}
-function closeM(){$("ov").classList.remove("on");$("mdl").innerHTML=""}
+var askRes=null;
+function openM(html,onready){$("mdl").onclick=null;$("mdl").innerHTML=html;$("ov").classList.add("on");if(onready)onready()}
+function closeM(){$("ov").classList.remove("on");$("mdl").innerHTML="";if(askRes){var r=askRes;askRes=null;r(false)}}
+function ask(msg,label,danger){return new Promise(function(res){openM('<p style="line-height:2;font-size:15px;margin:4px 0 14px">'+esc(msg)+'</p><div style="display:flex;gap:10px"><button class="btn gray" id="ask0" style="margin:0">'+esc(tr("cancel"))+'</button><button class="btn'+(danger?" red":"")+'" id="ask1" style="margin:0">'+esc(label||tr("ok"))+'</button></div>',function(){askRes=res;$("ask0").onclick=closeM;$("ask1").onclick=function(){askRes=null;closeM();res(true)}})})}
 $("ov").addEventListener("click",function(e){if(e.target===this)closeM()});
 document.addEventListener("click",function(e){var b=e.target.closest("[data-back]");if(b)back()});
+function phoneModal(title,cb){openM('<h3>'+esc(title)+'</h3><div class="ph" style="margin:8px 0"><select id="pmc">'+ccOpts()+'</select><input id="pmn" type="tel" placeholder="فون نمبر"></div><div class="err" id="pme"></div><button class="btn" id="pmg">'+esc(tr("ok"))+'</button>',function(){$("pmc").value=ls("ssa_cc")||"+91";$("pmn").focus();$("pmg").onclick=function(){var n=$("pmn").value.replace(/\D/g,"");if(n.length<6)return $("pme").textContent="نمبر درست لکھیں۔";cb(fullPhone($("pmc").value,n),$("pme"),this)}})}
 
 /* ---------- images ---------- */
 function compress(file,max,q){return new Promise(function(ok,no){var fr=new FileReader();fr.onerror=no;fr.onload=function(){var im=new Image();im.onerror=no;im.onload=function(){var w=im.width,h=im.height,k=Math.min(1,max/Math.max(w,h));w=Math.round(w*k);h=Math.round(h*k);var c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);ok(c.toDataURL("image/jpeg",q))};im.src=fr.result};fr.readAsDataURL(file)})}
@@ -223,96 +291,178 @@ function notify(title,body){if(document.hidden&&"Notification" in window&&Notifi
 
 /* ---------- auth ---------- */
 var regMode=false,regDp="";
-function renderAuth(){$("regonly").style.display=regMode?"block":"none";$("dpwrap").style.display=regMode?"flex":"none";$("authbtn").textContent=regMode?"اکاؤنٹ بنائیں":"لاگ اِن";$("authsw").textContent=regMode?"پہلے سے اکاؤنٹ ہے؟ لاگ اِن کریں":"نیا ہیں؟ اکاؤنٹ بنائیں";$("autherr").textContent="";$("pw").autocomplete=regMode?"new-password":"current-password"}
+function renderAuth(){$("regonly").style.display=regMode?"block":"none";$("dpwrap").style.display=regMode?"flex":"none";$("forgot").style.display=regMode?"none":"block";$("authbtn").textContent=regMode?"اکاؤنٹ بنائیں":"لاگ اِن";$("authsw").textContent=regMode?"پہلے سے اکاؤنٹ ہے؟ لاگ اِن کریں":"نیا ہیں؟ اکاؤنٹ بنائیں";$("autherr").textContent="";$("pw").autocomplete=regMode?"new-password":"current-password"}
 $("cc").innerHTML=ccOpts();$("cc").value=ls("ssa_cc")||"+91";
 $("authsw").onclick=function(){regMode=!regMode;renderAuth()};
 $("regdpin").onchange=function(){var f=this.files[0];if(!f)return;compress(f,256,.75).then(function(d){regDp=d;avatar($("regdp"),{dp:d})}).catch(function(){toast("تصویر نہیں کھلی")})};
+function showRecovery(code,note){openM('<h3>🔑 ریکوری کوڈ</h3><p style="line-height:1.9;font-size:13px;margin:0 0 10px">'+esc(note||"پاس ورڈ بھول جائیں تو اس کوڈ سے نیا پاس ورڈ بنایا جا سکتا ہے۔ اسے کہیں محفوظ لکھ لیں۔ یہ دوبارہ نہیں دکھایا جائے گا۔")+'</p><div dir="ltr" style="font-size:21px;font-weight:800;letter-spacing:2px;text-align:center;background:#f0f2f5;color:#111;padding:12px;border-radius:10px;user-select:all">'+esc(code)+'</div><button class="btn gray" id="rcopy">📋 کاپی کریں</button><button class="btn" id="rok">میں نے محفوظ کر لیا</button>',function(){$("rcopy").onclick=function(){try{navigator.clipboard.writeText(code);toast("کاپی ہو گیا")}catch(e){toast("کاپی نہیں ہوا، خود لکھ لیں")}};$("rok").onclick=closeM})}
 $("authbtn").onclick=function(){var b=this,err=$("autherr");err.textContent="";var num=$("phone").value.replace(/\D/g,"");
  if(num.length<6)return err.textContent="فون نمبر درست لکھیں۔";
  var body={phone:fullPhone($("cc").value,num),password:$("pw").value};
  if(regMode){body.name=$("rname").value.trim();if(!body.name)return err.textContent="اپنا نام لکھیں۔";if(body.password.length<6)return err.textContent="پاس ورڈ کم از کم 6 حروف کا ہو۔";body.dp=regDp}
  b.disabled=true;b.textContent="انتظار کریں… (سرور جاگ رہا ہو تو 1 منٹ لگ سکتا ہے)";
- api(regMode?"/register":"/login",body,{timeout:70000,noauth:true}).then(function(d){ls("ssa_cc",$("cc").value);ls("ssa_token",d.token);S.token=d.token;S.me=d.me;S.privacy=d.privacy;start()}).catch(function(e){err.textContent=e.message}).then(function(){b.disabled=false;renderAuth()})};
+ api(regMode?"/register":"/login",body,{timeout:70000,noauth:true}).then(function(d){ls("ssa_cc",$("cc").value);ls("ssa_token",d.token);S.token=d.token;S.me=d.me;S.privacy=d.privacy;var wasReg=regMode,pw=body.password;start();if(wasReg)api("/recovery/new",{password:pw}).then(function(r){showRecovery(r.code)}).catch(function(){})}).catch(function(e){err.textContent=e.message}).then(function(){b.disabled=false;renderAuth()})};
+$("forgot").onclick=function(){openM('<h3>پاس ورڈ بحال کریں</h3><div class="ph" style="margin:8px 0"><select id="fcc">'+ccOpts()+'</select><input id="fph" type="tel" placeholder="فون نمبر"></div><input id="fcode" placeholder="ریکوری کوڈ (XXXX-XXXX-XXXX)" dir="ltr" style="margin-bottom:8px;text-align:left"><input id="fpw" type="password" placeholder="نیا پاس ورڈ" dir="ltr" style="text-align:left"><div class="err" id="ferr"></div><button class="btn" id="fgo">بحال کریں</button>',function(){$("fcc").value=$("cc").value;$("fph").value=$("phone").value;$("fgo").onclick=function(){var b=this;b.disabled=true;api("/reset",{phone:fullPhone($("fcc").value,$("fph").value),code:$("fcode").value,password:$("fpw").value},{noauth:true,timeout:70000}).then(function(r){closeM();$("pw").value="";showRecovery(r.code,"پاس ورڈ بدل گیا۔ پرانا کوڈ اب بیکار ہے، یہ نیا کوڈ لکھ لیں، پھر لاگ اِن کریں۔")}).catch(function(e){$("ferr").textContent=e.message}).then(function(){b.disabled=false})}})};
 
-function doLogout(silent){var t=S.token;if(t&&!silent)api("/logout",{}).catch(function(){});ls("ssa_token",null);S.token=null;S.me=null;S.chats=[];S.cur=null;if(S.es){S.es.close();S.es=null}S.nav=[];$("pw").value="";regMode=false;renderAuth();show("auth");if(silent)toast("دوبارہ لاگ اِن کریں")}
+function doLogout(silent){var t0=S.token;if(t0&&!silent)api("/logout",{}).catch(function(){});ls("ssa_token",null);S.token=null;S.me=null;S.chats=[];S.cur=null;if(S.es){S.es.close();S.es=null}S.nav=[];$("pw").value="";regMode=false;renderAuth();show("auth");if(silent)toast("دوبارہ لاگ اِن کریں")}
 
 /* ---------- boot ---------- */
-function start(){S.nav=["home"];show("home");setTab("chats");loadChats();connect();
- if("Notification" in window&&Notification.permission==="default"&&ls("ssa_notif")!=="0")setTimeout(function(){try{Notification.requestPermission()}catch(e){}},4000);
- var m=location.hash.match(/call=([A-Z0-9-]{6,40})/);if(m){history.replaceState(null,"",location.pathname)}}
+function start(){S.nav=["home"];show("home");setTab("chats");loadChats();connect();applyLang();
+ if("Notification" in window&&Notification.permission==="default"&&ls("ssa_notif")!=="0")setTimeout(function(){try{Notification.requestPermission()}catch(e){}},4000)}
 function connect(){if(S.es)S.es.close();var es=new EventSource(API+"/stream?token="+encodeURIComponent(S.token));S.es=es;
  es.addEventListener("hello",function(){loadChats();if(S.cur)loadMsgs(true)});
- es.addEventListener("msg",function(e){var d=JSON.parse(e.data);onIncoming(d.m,d.from)});
+ es.addEventListener("msg",function(e){var d=JSON.parse(e.data);onIncoming(d.m,d.from,d.group)});
  es.addEventListener("ticks",function(e){var d=JSON.parse(e.data);S.msgs.forEach(function(m){if(d.ids.indexOf(m.id)>=0&&m.st<d.st)m.st=d.st});if(S.cur)renderMsgs();loadChats(true)});
  es.addEventListener("deleted",function(e){var d=JSON.parse(e.data);S.msgs.forEach(function(m){if(m.id===d.id){m.del=1;m.body=""}});if(S.cur)renderMsgs();loadChats(true)});
  es.addEventListener("typing",function(e){var d=JSON.parse(e.data);S.typingT[d.id]=Date.now();if(S.cur&&S.cur.id===d.id)updHead();setTimeout(function(){if(S.cur)updHead()},3200)});
- es.addEventListener("presence",function(e){var d=JSON.parse(e.data);S.chats.forEach(function(c){if(c.user.id===d.id){c.user.online=d.online;if(d.seen)c.user.seen=d.seen}});if(S.cur&&S.cur.id===d.id){S.cur.online=d.online;if(d.seen)S.cur.seen=d.seen;updHead()}if(S.tab==="chats"&&S.nav[S.nav.length-1]==="home")renderChats()});
+ es.addEventListener("presence",function(e){var d=JSON.parse(e.data);S.chats.forEach(function(c){if(c.user&&c.user.id===d.id){c.user.online=d.online;if(d.seen)c.user.seen=d.seen}});if(S.cur&&S.cur.id===d.id){S.cur.online=d.online;if(d.seen)S.cur.seen=d.seen;updHead()}if(S.tab==="chats"&&S.nav[S.nav.length-1]==="home")renderChats()});
+ es.addEventListener("ginfo",function(e){var d=JSON.parse(e.data);if(d.removed){if(S.cur&&S.cur.id===d.id){toast("آپ کو گروپ سے ہٹا دیا گیا");S.nav=["home"];S.cur=null;show("home")}loadChats(true);return}if(S.cur&&S.cur.id===d.id)loadGroup();loadChats(true)});
 }
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&S.token){loadChats(true);if(S.cur)loadMsgs(true)}});
-
-function onIncoming(m,from){beep();
- var inChat=S.cur&&S.cur.id===m.a&&S.nav[S.nav.length-1]==="chat";
+function chatKey(m){return m.b.slice(0,2)==="g:"?m.b:(m.a===S.me.id?m.b:m.a)}
+function onIncoming(m,from,group){var key=chatKey(m),mine=m.a===S.me.id;if(!mine&&m.type!=="sys")beep();
+ var inChat=S.cur&&S.cur.id===key&&S.nav[S.nav.length-1]==="chat";
  if(from)S.peers[from.id]=from;
- if(inChat){S.msgs.push(m);renderMsgs();if(!document.hidden)api("/read",{peer:m.a}).catch(function(){})}
- else notify(from?from.name:"SSA",m.type==="image"?"📷 تصویر":m.type==="call"?"📞 کال":m.body);
- if(m.type==="call")incomingCall(m,from);
+ if(m.type==="sys"){try{var o=JSON.parse(m.body);if(o.k==="disap"&&inChat){S.disap=o.secs;updHead()}}catch(x){}}
+ if(inChat){if(from)S.names[from.id]={name:from.name,phone:from.phone};if(!S.msgs.some(function(x){return x.id===m.id}))S.msgs.push(m);renderMsgs();if(!document.hidden&&!mine&&m.type!=="sys")api("/read",{peer:key}).catch(function(){})}
+ else if(!mine&&m.type!=="sys")notify((group&&group.name?group.name+" · ":"")+(from?from.name:"SSA"),m.type==="image"?"📷 تصویر":m.type==="audio"?"🎤 آواز":m.type==="file"?"📎 فائل":m.type==="call"?"📞 کال":m.body);
+ if(m.type==="call"&&!mine)incomingCall(m,from);
  loadChats(true)}
 
 /* ---------- chats list ---------- */
-function preview(m){if(!m)return"";if(m.del)return"🚫 یہ پیغام مٹا دیا گیا";if(m.type==="image")return"📷 تصویر";if(m.type==="call"){var c=callOf(m);return(c.kind==="video"?"📹 ویڈیو کال":"📞 آواز کی کال")}return m.body}
-function tick(m){if(m.a!==S.me.id)return"";return '<span class="tk'+(m.st===2?" r":"")+'">'+(m.st>=1?"✓✓":"✓")+"</span>"}
-function loadChats(quiet){return api("/chats").then(function(d){S.chats=d.chats;S.chats.sort(function(a,b){return b.last.ts-a.last.ts});if(S.nav[S.nav.length-1]==="home"&&S.tab==="chats")renderChats();var n=S.chats.reduce(function(a,c){return a+c.unread},0);document.title=n?"("+n+") SSA":"SSA"}).catch(function(e){if(!quiet&&e.message!=="auth")toast(e.message)})}
-function renderChats(){var q=$("q").value.trim().toLowerCase();var L=S.chats.filter(function(c){return!q||c.user.name.toLowerCase().indexOf(q)>=0||c.user.phone.indexOf(q)>=0});
- if(!L.length){$("chatlist").innerHTML='<div class="empty">'+(q?"کوئی نتیجہ نہیں ملا۔":"ابھی کوئی چیٹ نہیں۔<br>نیچے 💬 دبا کر کسی کا نمبر ڈالیں اور بات شروع کریں۔")+"</div>";return}
- $("chatlist").innerHTML=L.map(function(c){var u=c.user;return '<div class="row" data-id="'+esc(u.id)+'">'+avHtml(u)+'<div class="mid"><div class="t">'+esc(u.name)+'</div><div class="s">'+tick(c.last)+" "+esc(preview(c.last))+'</div></div><div class="meta">'+hm(c.last.ts)+(c.unread?'<br><span class="badge">'+c.unread+"</span>":"")+"</div></div>"}).join("")}
-$("chatlist").onclick=function(e){var r=e.target.closest(".row");if(!r)return;var c=S.chats.filter(function(x){return x.user.id===r.dataset.id})[0];if(c)openChat(c.user)};
+function fileOf(m){try{var f=JSON.parse(m.body);return{n:String(f.n||"file"),d:String(f.d||"")}}catch(e){return{n:"file",d:""}}}
+function disLabel(s){return s===86400?"24 گھنٹے":s===604800?"7 دن":s===7776000?"90 دن":"بند"}
+function sysText(m){var o={};try{o=JSON.parse(m.body)}catch(e){}var by=o.by||"";
+ switch(o.k){case"created":return by+" نے گروپ \""+o.name+"\" بنایا";case"add":return by+" نے "+o.who+" کو شامل کیا";case"remove":return by+" نے "+o.who+" کو ہٹایا";case"left":return by+" گروپ سے نکل گئے";case"rename":return by+" نے گروپ کا نام \""+o.name+"\" رکھا";case"disap":return o.secs?by+" نے غائب ہونے والے پیغامات چالو کیے: "+disLabel(o.secs):by+" نے غائب ہونے والے پیغامات بند کیے"}return""}
+function preview(m){if(!m)return"";if(m.type==="sys")return sysText(m);if(m.del)return"🚫 یہ پیغام مٹا دیا گیا";if(m.type==="image")return"📷 تصویر";if(m.type==="audio")return"🎤 آواز کا پیغام";if(m.type==="file")return"📎 "+fileOf(m).n;if(m.type==="call"){var c=callOf(m);return(c.kind==="video"?"📹 ویڈیو کال":"📞 آواز کی کال")}return m.body}
+function tick(m){if(m.a!==S.me.id||m.type==="sys")return"";if(m.b.slice(0,2)==="g:")return '<span class="tk">✓</span>';return '<span class="tk'+(m.st===2?" r":"")+'">'+(m.st>=1?"✓✓":"✓")+"</span>"}
+function CH(c){return c.kind==="group"?c.group:c.user}
+function groupObj(g){return Object.assign({isGroup:true},g)}
+function loadChats(quiet){return api("/chats").then(function(d){S.chats=d.chats;S.chats.sort(function(a,b){return b.last.ts-a.last.ts});if(S.nav[S.nav.length-1]==="home"&&S.tab==="chats")renderChats();var n=S.chats.reduce(function(a,c){return a+(c.archived?0:c.unread)},0);document.title=n?"("+n+") SSA":"SSA"}).catch(function(e){if(!quiet&&e.message!=="auth")toast(e.message)})}
+function renderChips(){var ks=["all","unread","fav","groups"];$("chips").innerHTML=ks.map(function(k){return '<button class="chip'+(S.filter===k?" on":"")+'" data-f="'+k+'">'+esc(tr(k))+"</button>"}).join("")}
+$("chips").onclick=function(e){var b=e.target.closest(".chip");if(!b)return;S.filter=b.dataset.f;S.viewArch=false;renderChips();renderChats()};
+function renderChats(){var q=$("q").value.trim().toLowerCase(),f=S.filter,arch=S.chats.filter(function(c){return c.archived});
+ var L=S.chats.filter(function(c){if(!!c.archived!==!!S.viewArch)return false;var u=CH(c);if(q&&u.name.toLowerCase().indexOf(q)<0&&(!u.phone||u.phone.indexOf(q)<0))return false;if(f==="unread"&&!c.unread)return false;if(f==="fav"&&!c.fav)return false;if(f==="groups"&&c.kind!=="group")return false;return true});
+ var h="";
+ if(S.viewArch)h+='<div class="row" id="archback"><div style="font-size:20px;width:42px;text-align:center">↩️</div><div class="mid"><div class="t">'+esc(tr("archived"))+"</div></div></div>";
+ else if(arch.length&&!q&&f==="all")h+='<div class="row" id="archrow"><div style="font-size:22px;width:42px;text-align:center">🗄️</div><div class="mid"><div class="t">'+esc(tr("archived"))+'</div></div><div class="meta">'+arch.length+"</div></div>";
+ if(!L.length){h+='<div class="empty">'+(q?"کوئی نتیجہ نہیں ملا۔":S.viewArch?tr("noarch"):f==="unread"?tr("nounread"):f==="fav"?tr("nofav"):f==="groups"?tr("nogrp"):tr("empty"))+"</div>"}
+ else h+=L.map(function(c){var u=CH(c);return '<div class="row" data-key="'+esc(c.key)+'">'+avHtml(u)+'<div class="mid"><div class="t">'+(c.fav?"❤️ ":"")+(c.kind==="group"?"👥 ":"")+esc(u.name)+'</div><div class="s">'+tick(c.last)+" "+esc(preview(c.last))+'</div></div><div class="meta">'+hm(c.last.ts)+(c.unread?'<br><span class="badge">'+c.unread+"</span>":"")+"</div></div>"}).join("");
+ $("chatlist").innerHTML=h}
+var lpT=null,lpFired=false;
+$("chatlist").onclick=function(e){if(lpFired){lpFired=false;return}var r=e.target.closest(".row");if(!r)return;if(r.id==="archrow"){S.viewArch=true;renderChats();return}if(r.id==="archback"){S.viewArch=false;renderChats();return}if(r.dataset.key)openKey(r.dataset.key)};
+$("chatlist").addEventListener("touchstart",function(e){var r=e.target.closest(".row[data-key]");if(!r)return;lpT=setTimeout(function(){lpFired=true;setTimeout(function(){lpFired=false},900);chatMenu(r.dataset.key)},550)},{passive:true});
+["touchend","touchmove","touchcancel"].forEach(function(ev){$("chatlist").addEventListener(ev,function(){clearTimeout(lpT)},{passive:true})});
+$("chatlist").addEventListener("contextmenu",function(e){var r=e.target.closest(".row[data-key]");if(r){e.preventDefault();chatMenu(r.dataset.key)}});
+function openKey(key){var c=S.chats.filter(function(x){return x.key===key})[0];if(c){openChat(c.kind==="group"?groupObj(c.group):c.user);return}
+ if(key.slice(0,2)==="g:")api("/group?id="+encodeURIComponent(key)).then(function(r){openChat(groupObj(r.group))}).catch(function(e){toast(e.message)});
+ else api("/user?id="+encodeURIComponent(key)).then(function(r){openChat(r.user)}).catch(function(e){toast(e.message)})}
+function chatMenu(key){var c=S.chats.filter(function(x){return x.key===key})[0];if(!c)return;
+ openM('<div class="sheet"><button data-a="fav">'+(c.fav?"💔 پسندیدہ سے ہٹائیں":"❤️ پسندیدہ بنائیں")+'</button><button data-a="arch">'+(c.archived?"📤 آرکائیو سے نکالیں":"🗄️ آرکائیو کریں")+'</button><button data-a="clear">🧹 چیٹ صاف کریں</button></div>',function(){$("mdl").onclick=function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;closeM();
+  if(a==="fav")api("/fav",{peer:key,on:!c.fav}).then(function(){loadChats(true)}).catch(function(x){toast(x.message)});
+  if(a==="arch")api("/archive",{peer:key,on:!c.archived}).then(function(){toast(c.archived?"آرکائیو سے نکل گئی":"آرکائیو ہو گئی");loadChats(true)}).catch(function(x){toast(x.message)});
+  if(a==="clear")ask("اس چیٹ کے تمام پیغامات آپ کے لیے مٹا دیں؟","مٹائیں",true).then(function(y){if(y)api("/clear",{peer:key}).then(function(){loadChats(true)}).catch(function(x){toast(x.message)})})}})}
 $("hsearch").onclick=function(){var b=$("searchbar");b.style.display=b.style.display==="none"?"block":"none";if(b.style.display==="block")$("q").focus();else{$("q").value="";renderChats()}};
 $("q").oninput=renderChats;
-$("hset").onclick=function(){S.setStack=["main"];go("settings");renderSet()};
+function openSettings(v){S.setStack=[v];go("settings");renderSet()}
+$("hmenu").onclick=function(){openM('<div class="sheet"><button data-a="grp">👥 '+esc(tr("newgroup"))+'</button><button data-a="star">⭐ '+esc(tr("starred"))+'</button><button data-a="read">✅ '+esc(tr("readall"))+'</button><button data-a="set">⚙️ '+esc(tr("settings"))+'</button></div>',function(){$("mdl").onclick=function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;closeM();
+ if(a==="grp")newGroup();if(a==="star")openSettings("starred");if(a==="set")openSettings("main");if(a==="read")api("/readall",{}).then(function(){loadChats(true);toast("ہو گیا")}).catch(function(x){toast(x.message)})}})};
 document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){setTab(b.dataset.t)}});
-function setTab(t){S.tab=t;document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t)});["chats","status","calls"].forEach(function(x){$("p-"+x).classList.toggle("on",x===t)});if(t==="chats")renderChats();if(t==="status")loadStatuses();if(t==="calls")renderCalls()}
+function setTab(t0){S.tab=t0;document.querySelectorAll(".tabs button").forEach(function(b){b.classList.toggle("on",b.dataset.t===t0)});["chats","status","calls"].forEach(function(x){$("p-"+x).classList.toggle("on",x===t0)});if(t0==="chats"){renderChips();renderChats()}if(t0==="status")loadStatuses();if(t0==="calls")renderCalls()}
 
 /* ---------- new chat ---------- */
-$("newchat").onclick=function(){openM('<h3>نیا چیٹ</h3><div class="ph" style="margin:8px 0"><select id="ncc">'+ccOpts()+'</select><input id="nph" type="tel" placeholder="فون نمبر"></div><div class="err" id="nerr"></div><button class="btn" id="ngo">تلاش کریں</button>',function(){$("ncc").value=ls("ssa_cc")||"+91";$("nph").focus();$("ngo").onclick=function(){var num=$("nph").value.replace(/\D/g,"");if(num.length<6)return $("nerr").textContent="نمبر درست لکھیں۔";var b=this;b.disabled=true;api("/lookup?phone="+encodeURIComponent(fullPhone($("ncc").value,num))).then(function(d){closeM();if(d.user.id===S.me.id)return toast("یہ آپ کا اپنا نمبر ہے");openChat(d.user)}).catch(function(e){$("nerr").textContent=e.message}).then(function(){b.disabled=false})}})};
+$("newchat").onclick=function(){openM('<h3>'+esc(tr("newchat"))+'</h3><button class="btn gray" id="ngrp" style="margin:0 0 10px">👥 '+esc(tr("newgroup"))+'</button><div class="ph" style="margin:8px 0"><select id="ncc">'+ccOpts()+'</select><input id="nph" type="tel" placeholder="فون نمبر"></div><div class="err" id="nerr"></div><button class="btn" id="ngo">تلاش کریں</button>',function(){$("ncc").value=ls("ssa_cc")||"+91";$("nph").focus();$("ngrp").onclick=function(){closeM();newGroup()};$("ngo").onclick=function(){var num=$("nph").value.replace(/\D/g,"");if(num.length<6)return $("nerr").textContent="نمبر درست لکھیں۔";var b=this;b.disabled=true;api("/lookup?phone="+encodeURIComponent(fullPhone($("ncc").value,num))).then(function(d){closeM();if(d.user.id===S.me.id)return toast("یہ آپ کا اپنا نمبر ہے");openChat(d.user)}).catch(function(e){$("nerr").textContent=e.message}).then(function(){b.disabled=false})}})};
+function newGroup(){var mem=[];
+ function draw(){$("gmem").innerHTML=mem.map(function(m,i){return '<span class="chip on" data-i="'+i+'">'+esc(m.name)+" ✖</span>"}).join("")}
+ openM('<h3>👥 '+esc(tr("newgroup"))+'</h3><input id="gname" maxlength="40" placeholder="گروپ کا نام"><div class="ph" style="margin:8px 0"><select id="gcc">'+ccOpts()+'</select><input id="gph" type="tel" placeholder="رکن کا نمبر"></div><button class="btn gray" id="gadd" style="margin:0 0 6px">➕ رکن جوڑیں</button><div id="gmem" style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0"></div><div class="err" id="gerr"></div><button class="btn" id="ggo">گروپ بنائیں</button>',function(){
+  $("gcc").value=ls("ssa_cc")||"+91";
+  $("gmem").onclick=function(e){var c=e.target.closest(".chip");if(c){mem.splice(+c.dataset.i,1);draw()}};
+  $("gadd").onclick=function(){var n=$("gph").value.replace(/\D/g,"");$("gerr").textContent="";if(n.length<6)return $("gerr").textContent="نمبر درست لکھیں۔";var ph=fullPhone($("gcc").value,n),b=this;if(mem.some(function(m){return m.phone===ph}))return $("gerr").textContent="یہ نمبر پہلے سے شامل ہے۔";b.disabled=true;api("/lookup?phone="+encodeURIComponent(ph)).then(function(d){if(d.user.id===S.me.id)throw new Error("آپ خود پہلے سے گروپ میں ہوں گے۔");mem.push({phone:ph,name:d.user.name});$("gph").value="";draw()}).catch(function(e){$("gerr").textContent=e.message}).then(function(){b.disabled=false})};
+  $("ggo").onclick=function(){var nm=$("gname").value.trim();if(!nm)return $("gerr").textContent="گروپ کا نام لکھیں۔";var b=this;b.disabled=true;api("/group/create",{name:nm,phones:mem.map(function(m){return m.phone})}).then(function(r){closeM();loadChats(true);openChat(groupObj(r.group))}).catch(function(e){$("gerr").textContent=e.message}).then(function(){b.disabled=false})}})}
 
 /* ---------- chat ---------- */
-function openChat(u){S.cur=u;S.reply=null;S.msgs=[];$("msg").value="";$("replybar").style.display="none";$("emo").style.display="none";avatar($("cav"),u);$("cname").textContent=u.name;updHead();$("chatbg").innerHTML="";go("chat");loadMsgs();var c=S.chats.filter(function(x){return x.user.id===u.id})[0];if(c)c.unread=0}
-function updHead(){if(!S.cur)return;var t=S.typingT[S.cur.id]&&Date.now()-S.typingT[S.cur.id]<3000;$("cst").textContent=t?"ٹائپ کر رہے ہیں…":seenText(S.cur);var blk=S.cur.blocked;$("blockbar").style.display=blk?"block":"none";$("inpbar").style.display=blk?"none":"flex";if(blk)$("blockbar").innerHTML="آپ نے یہ نمبر بلاک کیا ہے۔ <a href='#' id='unb' style='color:#075E54;font-weight:700'>اَن بلاک کریں</a>";var ub=$("unb");if(ub)ub.onclick=function(e){e.preventDefault();doBlock(false)}}
-function loadMsgs(quiet){var peer=S.cur&&S.cur.id;if(!peer)return;api("/messages?peer="+encodeURIComponent(peer)).then(function(d){if(!S.cur||S.cur.id!==peer)return;S.msgs=d.messages;renderMsgs();api("/read",{peer:peer}).then(function(){loadChats(true)}).catch(function(){});api("/user?id="+encodeURIComponent(peer)).then(function(u){if(S.cur&&S.cur.id===peer){S.cur=u.user;avatar($("cav"),S.cur);$("cname").textContent=S.cur.name;updHead()}}).catch(function(){})}).catch(function(e){if(!quiet)toast(e.message)})}
+function ncol(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return["#128C7E","#c2185b","#6a1b9a","#1565c0","#ef6c00","#2e7d32","#ad1457"][h%7]}
+function openChat(u){S.cur=u;S.reply=null;S.msgs=[];S.names={};S.disap=0;$("msg").value="";$("msg").style.height="auto";$("replybar").style.display="none";$("emo").style.display="none";avatar($("cav"),u);$("cname").textContent=u.name;$("cvid").style.display=$("caud").style.display=u.isGroup?"none":"";updHead();$("chatbg").innerHTML="";go("chat");applyWall();loadMsgs();var c=S.chats.filter(function(x){return x.key===u.id})[0];if(c)c.unread=0;updInput()}
+function updHead(){if(!S.cur)return;var u=S.cur,ty=S.typingT[u.id]&&Date.now()-S.typingT[u.id]<3000;var st=ty?"ٹائپ کر رہے ہیں…":(u.isGroup?(u.members?u.members.length+" رکن":""):seenText(u));if(S.disap)st+=(st?" · ":"")+"⏱ "+disLabel(S.disap);$("cst").textContent=st;var blk=!u.isGroup&&u.blocked;$("blockbar").style.display=blk?"block":"none";$("inpbar").style.display=blk?"none":"flex";if(blk)$("blockbar").innerHTML="آپ نے یہ نمبر بلاک کیا ہے۔ <a href='#' id='unb' style='color:#075E54;font-weight:700'>اَن بلاک کریں</a>";var ub=$("unb");if(ub)ub.onclick=function(e){e.preventDefault();doBlock(false)}}
+function loadMsgs(quiet){var peer=S.cur&&S.cur.id;if(!peer)return;api("/messages?peer="+encodeURIComponent(peer)).then(function(d){if(!S.cur||S.cur.id!==peer)return;S.msgs=d.messages;S.names=d.names||S.names||{};S.disap=d.disap||0;renderMsgs();updHead();api("/read",{peer:peer}).then(function(){loadChats(true)}).catch(function(){});if(S.cur.isGroup)loadGroup();else api("/user?id="+encodeURIComponent(peer)).then(function(u){if(S.cur&&S.cur.id===peer){S.cur=u.user;avatar($("cav"),S.cur);$("cname").textContent=S.cur.name;updHead()}}).catch(function(){})}).catch(function(e){if(!quiet)toast(e.message)})}
+function loadGroup(){var id=S.cur&&S.cur.id;if(!id||!S.cur.isGroup)return;api("/group?id="+encodeURIComponent(id)).then(function(r){if(!S.cur||S.cur.id!==id)return;S.cur=groupObj(r.group);avatar($("cav"),S.cur);$("cname").textContent=S.cur.name;updHead()}).catch(function(){})}
 function callOf(m){try{return JSON.parse(m.body)}catch(e){return{room:"",kind:"video"}}}
-function renderMsgs(){var box=$("chatbg"),near=box.scrollHeight-box.scrollTop-box.clientHeight<140||!box.children.length;var h="",last="";
- S.msgs.forEach(function(m){var d=dayLabel(m.ts);if(d!==last){h+='<div class="day">'+d+"</div>";last=d}var me=m.a===S.me.id;var inner="";
+function renderMsgs(){var box=$("chatbg"),near=box.scrollHeight-box.scrollTop-box.clientHeight<140||!box.children.length;var h="",last="",grp=S.cur&&S.cur.isGroup;
+ S.msgs.forEach(function(m){var d=dayLabel(m.ts);if(d!==last){h+='<div class="day">'+d+"</div>";last=d}
+  if(m.type==="sys"){h+='<div class="sysb">'+esc(sysText(m))+"</div>";return}
+  var me=m.a===S.me.id;var inner="";
   if(m.del)inner='<span>🚫 '+(me?"آپ نے یہ پیغام مٹا دیا":"یہ پیغام مٹا دیا گیا")+"</span>";
-  else{if(m.reply)inner+='<div class="q">'+esc(m.reply)+"</div>";
+  else{if(grp&&!me)inner+='<div class="sn" style="color:'+ncol(m.a)+'">'+esc((S.names[m.a]||{}).name||"")+"</div>";
+   if(m.reply)inner+='<div class="q">'+esc(m.reply)+"</div>";
    if(m.type==="image")inner+='<img class="pic" src="'+esc(m.body)+'" alt="">';
+   else if(m.type==="audio")inner+='<audio controls preload="none" src="'+esc(m.body)+'"></audio>';
+   else if(m.type==="file"){var f=fileOf(m);inner+='<div class="fc"><span style="font-size:24px">📄</span><a href="'+esc(f.d)+'" download="'+esc(f.n)+'">'+esc(f.n)+"</a></div>"}
    else if(m.type==="call"){var c=callOf(m);inner+='<div class="callb"><span>'+(c.kind==="video"?"📹 ویڈیو کال":"📞 آواز کی کال")+"</span>"+(Date.now()-m.ts<9e5?'<button data-room="'+esc(c.room)+'" data-kind="'+esc(c.kind)+'">شامل ہوں</button>':'<span style="font-size:11px;color:#8696a0">ختم</span>')+"</div>"}
    else inner+=esc(m.body).replace(/\n/g,"<br>")}
-  h+='<div class="b '+(me?"me":"th")+(m.del?" del":"")+'" data-id="'+esc(m.id)+'">'+inner+'<div class="tm">'+tick(m)+"<span>"+hm(m.ts)+"</span></div></div>"});
+  h+='<div class="b '+(me?"me":"th")+(m.del?" del":"")+'" data-id="'+esc(m.id)+'">'+inner+'<div class="tm">'+(m.star?"<span>⭐</span>":"")+(m.exp?"<span>⏱</span>":"")+tick(m)+"<span>"+hm(m.ts)+"</span></div></div>"});
  box.innerHTML=h;if(near)box.scrollTop=box.scrollHeight}
-$("chatbg").onclick=function(e){var jb=e.target.closest("button[data-room]");if(jb){joinCall(jb.dataset.room,jb.dataset.kind,S.cur);return}var im=e.target.closest("img.pic");if(im){openM('<img src="'+im.src+'" style="width:100%;border-radius:8px" alt="">');return}var b=e.target.closest(".b");if(!b)return;var m=S.msgs.filter(function(x){return x.id===b.dataset.id})[0];if(!m)return;msgMenu(m)};
-function msgMenu(m){var me=m.a===S.me.id;var h='<div class="sheet">';if(!m.del){h+='<button data-a="reply">↩️ جواب دیں</button>';if(m.type==="text")h+='<button data-a="copy">📋 کاپی</button>'}h+='<button data-a="dme">🗑️ میرے لیے مٹائیں</button>';if(me&&!m.del)h+='<button data-a="dall">🗑️ سب کے لیے مٹائیں</button>';h+="</div>";
+$("chatbg").onclick=function(e){if(e.target.closest("audio,a"))return;var jb=e.target.closest("button[data-room]");if(jb){joinCall(jb.dataset.room,jb.dataset.kind,S.cur);return}var im=e.target.closest("img.pic");if(im){openM('<img src="'+im.src+'" style="width:100%;border-radius:8px" alt="">');return}var b=e.target.closest(".b");if(!b)return;var m=S.msgs.filter(function(x){return x.id===b.dataset.id})[0];if(!m)return;msgMenu(m)};
+function amAdmin(){var g=S.cur;if(!g||!g.isGroup||!g.members)return false;var m=g.members.filter(function(x){return x.id===S.me.id})[0];return !!(m&&m.admin)}
+function msgMenu(m){var me=m.a===S.me.id;var h='<div class="sheet">';if(!m.del){h+='<button data-a="reply">↩️ جواب دیں</button><button data-a="star">'+(m.star?"☆ ستارہ ہٹائیں":"⭐ ستارہ لگائیں")+"</button>";if(m.type==="text")h+='<button data-a="copy">📋 کاپی</button>'}h+='<button data-a="dme">🗑️ میرے لیے مٹائیں</button>';if((me||amAdmin())&&!m.del)h+='<button data-a="dall">🗑️ سب کے لیے مٹائیں</button>';h+="</div>";
  openM(h,function(){$("mdl").onclick=function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;closeM();
-  if(a==="reply"){S.reply=m.type==="image"?"📷 تصویر":m.type==="call"?"📞 کال":m.body.slice(0,80);$("rtxt").textContent=S.reply.slice(0,60);$("replybar").style.display="flex";$("msg").focus()}
+  if(a==="reply"){S.reply=m.type==="image"?"📷 تصویر":m.type==="audio"?"🎤 آواز":m.type==="file"?"📎 "+fileOf(m).n:m.type==="call"?"📞 کال":m.body.slice(0,80);$("rtxt").textContent=S.reply.slice(0,60);$("replybar").style.display="flex";$("msg").focus()}
+  if(a==="star")api("/star",{id:m.id,on:!m.star}).then(function(){m.star=!m.star;renderMsgs()}).catch(function(x){toast(x.message)});
   if(a==="copy"){try{navigator.clipboard.writeText(m.body);toast("کاپی ہو گیا")}catch(x){toast("کاپی نہیں ہوا")}}
-  if(a==="dme")api("/delete",{id:m.id}).then(function(){S.msgs=S.msgs.filter(function(x){return x.id!==m.id});renderMsgs();loadChats(true)}).catch(function(e){toast(e.message)});
-  if(a==="dall")api("/delete",{id:m.id,all:true}).catch(function(e){toast(e.message)})}})}
+  if(a==="dme")api("/delete",{id:m.id}).then(function(){S.msgs=S.msgs.filter(function(x){return x.id!==m.id});renderMsgs();loadChats(true)}).catch(function(x){toast(x.message)});
+  if(a==="dall")api("/delete",{id:m.id,all:true}).catch(function(x){toast(x.message)})}})}
 $("rx").onclick=function(){S.reply=null;$("replybar").style.display="none"};
 $("cback").onclick=back;
-$("chead").onclick=$("cav").onclick=function(){if(!S.cur)return;var u=S.cur;openM('<div style="text-align:center">'+avHtml(u,110).replace('class="av"','class="av big" style="margin:0 auto 10px"')+'<h3 style="margin:6px 0">'+esc(u.name)+'</h3><div dir="ltr" style="color:#075E54;font-weight:700">'+esc(u.phone)+'</div><p style="color:#444;font-size:14px;line-height:1.9">'+esc(u.about)+"</p></div>")};
-$("cmenu").onclick=function(){openM('<div class="sheet"><button data-a="clear">🧹 چیٹ صاف کریں</button><button data-a="block">'+(S.cur.blocked?"✅ اَن بلاک کریں":"🚫 بلاک کریں")+"</button></div>",function(){$("mdl").onclick=function(e){var b=e.target.closest("button");if(!b)return;closeM();if(b.dataset.a==="clear"){if(confirm("اس چیٹ کے تمام پیغامات آپ کے لیے مٹا دیں؟"))api("/clear",{peer:S.cur.id}).then(function(){S.msgs=[];renderMsgs();loadChats(true)}).catch(function(e){toast(e.message)})}else doBlock(!S.cur.blocked)}})};
-function doBlock(on){if(on&&!confirm("اس نمبر کو بلاک کریں؟ وہ آپ کو پیغام یا کال نہیں کر سکے گا۔"))return;api("/block",{id:S.cur.id,on:on}).then(function(){S.cur.blocked=on;updHead();loadChats(true);toast(on?"بلاک ہو گیا":"اَن بلاک ہو گیا")}).catch(function(e){toast(e.message)})}
+$("chead").onclick=$("cav").onclick=function(){if(!S.cur)return;var u=S.cur;if(u.isGroup)return groupInfo();openM('<div style="text-align:center">'+avHtml(u,110).replace('class="av"','class="av big" style="margin:0 auto 10px"')+'<h3 style="margin:6px 0">'+esc(u.name)+'</h3><div dir="ltr" style="color:#075E54;font-weight:700">'+esc(u.phone)+'</div><p style="font-size:14px;line-height:1.9">'+esc(u.about)+"</p></div>")};
+function disapSheet(){openM('<h3>⏱ غائب ہونے والے پیغامات</h3><div class="sheet">'+[0,86400,604800,7776000].map(function(s){return '<button data-s="'+s+'">'+(S.disap===s?"✅ ":"")+(s?disLabel(s)+" بعد مٹ جائیں":"بند")+"</button>"}).join("")+'</div><p style="font-size:12px;color:#667781;line-height:1.8">نئے پیغامات اس مدت کے بعد خود مٹ جائیں گے۔ پرانے پیغامات پر اثر نہیں ہوگا۔</p>',function(){$("mdl").onclick=function(e){var b=e.target.closest("button");if(!b)return;var sc=+b.dataset.s;closeM();api("/disappear",{peer:S.cur.id,secs:sc}).then(function(){S.disap=sc;updHead()}).catch(function(x){toast(x.message)})}})}
+$("cmenu").onclick=function(){var g=S.cur.isGroup;openM('<div class="sheet">'+(g?'<button data-a="info">ℹ️ گروپ کی معلومات</button>':"")+'<button data-a="dis">⏱ غائب ہونے والے پیغامات</button><button data-a="clear">🧹 چیٹ صاف کریں</button>'+(g?"":'<button data-a="block">'+(S.cur.blocked?"✅ اَن بلاک کریں":"🚫 بلاک کریں")+"</button>")+"</div>",function(){$("mdl").onclick=function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;closeM();
+ if(a==="info")groupInfo();if(a==="dis")disapSheet();if(a==="block")doBlock(!S.cur.blocked);
+ if(a==="clear")ask("اس چیٹ کے تمام پیغامات آپ کے لیے مٹا دیں؟","مٹائیں",true).then(function(y){if(y)api("/clear",{peer:S.cur.id}).then(function(){S.msgs=[];renderMsgs();loadChats(true)}).catch(function(x){toast(x.message)})})}})};
+function doBlock(on){var go2=function(){api("/block",{id:S.cur.id,on:on}).then(function(){S.cur.blocked=on;updHead();loadChats(true);toast(on?"بلاک ہو گیا":"اَن بلاک ہو گیا")}).catch(function(e){toast(e.message)})};if(on)ask("اس نمبر کو بلاک کریں؟ وہ آپ کو پیغام یا کال نہیں کر سکے گا۔","بلاک کریں",true).then(function(y){if(y)go2()});else go2()}
+/* group info */
+function groupInfo(){var g=S.cur;if(!g||!g.isGroup||!g.members)return;var adm=amAdmin();
+ var h='<div style="text-align:center">'+avHtml(g,110).replace('class="av"','class="av big" style="margin:0 auto 8px"')+'<h3 style="margin:4px 0">'+esc(g.name)+'</h3><div style="font-size:12px;color:#667781">'+g.members.length+' رکن</div>'+(g.about?'<p style="font-size:13px;line-height:1.9">'+esc(g.about)+"</p>":"")+"</div>";
+ if(adm)h+='<div class="sheet"><button data-a="rename">✏️ نام اور تفصیل بدلیں</button><button data-a="gdp">🖼️ گروپ کی تصویر</button><button data-a="addm">➕ رکن شامل کریں</button></div>';
+ h+='<div style="margin:6px 0">'+g.members.map(function(m){return '<div class="row" style="padding:8px 0;border:0" data-m="'+esc(m.id)+'">'+avHtml(m,36)+'<div class="mid"><div class="t" style="font-size:14px">'+esc(m.name)+(m.id===S.me.id?" (آپ)":"")+'</div><div class="s" dir="ltr" style="text-align:right">'+esc(m.phone)+"</div></div>"+(m.owner?'<span class="chip on">بانی</span>':m.admin?'<span class="chip on">ایڈمن</span>':"")+"</div>"}).join("")+"</div>";
+ h+='<div class="sheet"><button data-a="dis">⏱ غائب ہونے والے پیغامات</button><button data-a="leave" style="color:#d32f2f">🚪 گروپ چھوڑیں</button></div>';
+ openM(h,function(){$("mdl").onclick=function(e){var mr=e.target.closest("[data-m]");if(mr&&adm&&mr.dataset.m!==S.me.id){memberMenu(mr.dataset.m);return}var b=e.target.closest("button[data-a]");if(!b)return;var a=b.dataset.a;
+  if(a==="dis"){closeM();disapSheet()}
+  if(a==="gdp"){closeM();$("gdpin").click()}
+  if(a==="addm"){closeM();phoneModal("➕ رکن شامل کریں",function(ph,errEl,btn){btn.disabled=true;api("/group/add",{id:g.id,phone:ph}).then(function(r){closeM();S.cur=groupObj(r.group);updHead();toast("رکن شامل ہو گیا")}).catch(function(x){errEl.textContent=x.message}).then(function(){btn.disabled=false})})}
+  if(a==="rename"){openM('<h3>✏️ گروپ</h3><input id="rn1" maxlength="40" value="'+esc(g.name)+'" style="margin-bottom:8px"><input id="rn2" maxlength="200" placeholder="تفصیل" value="'+esc(g.about||"")+'"><div class="err" id="rne"></div><button class="btn" id="rng">محفوظ کریں</button>',function(){$("rng").onclick=function(){var bt=this;bt.disabled=true;api("/group/update",{id:g.id,name:$("rn1").value,about:$("rn2").value}).then(function(r){closeM();S.cur=groupObj(r.group);$("cname").textContent=S.cur.name;updHead();loadChats(true)}).catch(function(x){$("rne").textContent=x.message}).then(function(){bt.disabled=false})}})}
+  if(a==="leave"){closeM();ask("کیا آپ یہ گروپ چھوڑنا چاہتے ہیں؟","چھوڑیں",true).then(function(y){if(y)api("/group/leave",{id:g.id}).then(function(){S.nav=["home"];S.cur=null;show("home");loadChats(true)}).catch(function(x){toast(x.message)})})}}})}
+function memberMenu(uid){var g=S.cur,m=g.members.filter(function(x){return x.id===uid})[0];if(!m||m.owner)return;
+ openM('<h3>'+esc(m.name)+'</h3><div class="sheet"><button data-a="adm">'+(m.admin?"⬇️ ایڈمن سے ہٹائیں":"⬆️ ایڈمن بنائیں")+'</button><button data-a="rm" style="color:#d32f2f">🚫 گروپ سے ہٹائیں</button></div>',function(){$("mdl").onclick=function(e){var b=e.target.closest("button");if(!b)return;var a=b.dataset.a;closeM();
+  var done=function(r){S.cur=groupObj(r.group);updHead()};
+  if(a==="adm")api("/group/admin",{id:g.id,uid:uid,on:!m.admin}).then(done).catch(function(x){toast(x.message)});
+  if(a==="rm")ask(m.name+" کو گروپ سے ہٹائیں؟","ہٹائیں",true).then(function(y){if(y)api("/group/remove",{id:g.id,uid:uid}).then(done).catch(function(x){toast(x.message)})})}})}
+$("gdpin").onchange=function(){var f=this.files[0];this.value="";if(!f||!S.cur||!S.cur.isGroup)return;compress(f,256,.75).then(function(d){return api("/group/update",{id:S.cur.id,dp:d})}).then(function(r){S.cur=groupObj(r.group);avatar($("cav"),S.cur);loadChats(true);toast("تصویر بدل گئی")}).catch(function(e){toast(e.message)})};
+/* emoji + input */
 var EMO="😀 😂 🤣 😊 😍 🥰 😘 😎 🤔 😢 😭 😡 👍 👎 🙏 🤲 ❤️ 💚 🌙 ⭐ 🕌 📿 🤝 👏 🎉 🔥 ✅ ❌ 😴 🤗 😇 🥺 💐 🌹 ☕ 🎁 📞 ⏰ ✨ 💯".split(" ");
 $("emo").innerHTML=EMO.map(function(e){return"<span>"+e+"</span>"}).join("");
-$("emo").onclick=function(e){if(e.target.tagName==="SPAN"){var t=$("msg");t.value+=e.target.textContent;t.focus()}};
+$("emo").onclick=function(e){if(e.target.tagName==="SPAN"){var x=$("msg");x.value+=e.target.textContent;x.focus();updInput()}};
 $("emob").onclick=function(){var e=$("emo");e.style.display=e.style.display==="flex"?"none":"flex"};
-$("msg").oninput=function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,110)+"px";var t=Date.now();if(S.cur&&t-S.lastTyping>2500){S.lastTyping=t;api("/typing",{to:S.cur.id}).catch(function(){})}};
+$("msg").oninput=function(){this.style.height="auto";this.style.height=Math.min(this.scrollHeight,110)+"px";updInput();var n=Date.now();if(S.cur&&!S.cur.isGroup&&n-S.lastTyping>2500){S.lastTyping=n;api("/typing",{to:S.cur.id}).catch(function(){})}};
 function sendMsg(type,body){if(!S.cur)return Promise.resolve();var tmp={id:"t"+Date.now(),a:S.me.id,b:S.cur.id,type:type,body:body,ts:Date.now(),st:0,del:0,reply:S.reply||""};S.msgs.push(tmp);renderMsgs();var rp=S.reply;S.reply=null;$("replybar").style.display="none";
  return api("/send",{to:S.cur.id,type:type,body:body,reply:rp||""}).then(function(d){var i=S.msgs.indexOf(tmp);if(i>=0)S.msgs[i]=d.m;renderMsgs();loadChats(true);return d.m}).catch(function(e){S.msgs=S.msgs.filter(function(x){return x!==tmp});renderMsgs();toast(e.message);throw e})}
-function doSend(){var t=$("msg").value.trim();if(!t)return;$("msg").value="";$("msg").style.height="auto";sendMsg("text",t).catch(function(){$("msg").value=t})}
-$("sendb").onclick=doSend;
+function doSend(){var x=$("msg").value.trim();if(!x)return;$("msg").value="";$("msg").style.height="auto";updInput();sendMsg("text",x).catch(function(){$("msg").value=x;updInput()})}
+$("sendb").onclick=function(){if(rec)stopRec(true);else doSend()};
 $("msg").onkeydown=function(e){if(e.key==="Enter"&&!e.shiftKey&&window.innerWidth>700){e.preventDefault();doSend()}};
-$("attb").onclick=function(){$("attin").click()};
-$("attin").onchange=function(){var f=this.files[0];this.value="";if(!f)return;toast("تصویر تیار ہو رہی ہے…");compress(f,1024,.7).then(function(d){return sendMsg("image",d)}).catch(function(e){if(e&&e.message&&e.message!=="auth")toast(e.message)})};
+$("attb").onclick=function(){openM('<div class="sheet"><button data-a="img">🖼️ تصویر</button><button data-a="doc">📄 دستاویز / فائل</button></div>',function(){$("mdl").onclick=function(e){var b=e.target.closest("button");if(!b)return;closeM();(b.dataset.a==="img"?$("attin"):$("docin")).click()}})};
+function imgMax(){return ls("ssa_q")==="hi"?1600:1024}
+$("attin").onchange=function(){var f=this.files[0];this.value="";if(!f)return;toast("تصویر تیار ہو رہی ہے…");compress(f,imgMax(),.7).then(function(d){return sendMsg("image",d)}).catch(function(e){if(e&&e.message&&e.message!=="auth")toast(e.message)})};
+$("docin").onchange=function(){var f=this.files[0];this.value="";if(!f)return;if(f.size>700000)return toast("فائل بہت بڑی ہے (زیادہ سے زیادہ تقریباً 700 KB)");var fr=new FileReader();fr.onload=function(){sendMsg("file",JSON.stringify({n:f.name.slice(0,120),d:fr.result})).catch(function(){})};fr.readAsDataURL(f)};
+/* voice */
+var rec=null;
+function updInput(){var typing=$("msg").value.trim().length>0,r=!!rec;$("micb").style.display=(!typing&&!r)?"":"none";$("sendb").style.display=(typing||r)?"":"none";$("msg").style.display=r?"none":"";$("emob").style.display=$("attb").style.display=r?"none":"";$("recbar").style.display=r?"flex":"none"}
+function startRec(){if(rec)return;if(!navigator.mediaDevices||!window.MediaRecorder)return toast("اس ڈیوائس پر ریکارڈنگ دستیاب نہیں");
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){var mt=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"].filter(function(x){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(x)})[0];var mr;
+  try{mr=mt?new MediaRecorder(st,{mimeType:mt,audioBitsPerSecond:24000}):new MediaRecorder(st)}catch(e){st.getTracks().forEach(function(k){k.stop()});return toast("ریکارڈنگ شروع نہیں ہو سکی")}
+  var r0={mr:mr,st:st,chunks:[],t0:Date.now(),send:false,iv:null};rec=r0;
+  mr.ondataavailable=function(e){if(e.data&&e.data.size)r0.chunks.push(e.data)};
+  mr.onstop=function(){clearInterval(r0.iv);r0.st.getTracks().forEach(function(k){k.stop()});if(rec===r0)rec=null;updInput();if(!r0.send)return;if(Date.now()-r0.t0<700)return toast("ریکارڈنگ بہت چھوٹی ہے");var blob=new Blob(r0.chunks,{type:mr.mimeType||"audio/webm"});var fr=new FileReader();fr.onload=function(){if(fr.result.length>880000)return toast("آواز بہت لمبی ہے");sendMsg("audio",fr.result).catch(function(){})};fr.readAsDataURL(blob)};
+  mr.start();$("rect").textContent="0:00";r0.iv=setInterval(function(){var s=Math.floor((Date.now()-r0.t0)/1000);$("rect").textContent=Math.floor(s/60)+":"+("0"+s%60).slice(-2);if(s>=120)stopRec(true)},500);updInput()}).catch(function(){toast("مائیک کی اجازت نہیں ملی")})}
+function stopRec(send){if(!rec)return;var r0=rec;r0.send=!!send;try{r0.mr.stop()}catch(e){clearInterval(r0.iv);r0.st.getTracks().forEach(function(k){k.stop()});rec=null;updInput()}}
+$("micb").onclick=startRec;$("recx").onclick=function(){stopRec(false)};
 
 /* ---------- calls ---------- */
 function callLog(){try{return JSON.parse(ls("ssa_calls")||"[]")}catch(e){return[]}}
@@ -362,32 +512,53 @@ function playSv(){clearTimeout(sv.t);var it=sv.items[sv.i];if(!it)return back();
 function stopSv(){clearTimeout(sv.t)}
 $("svc").onclick=function(e){var r=this.getBoundingClientRect();if(e.clientX<r.left+r.width/2){sv.i=Math.min(sv.items.length-1,sv.i+1)}else{sv.i=Math.max(0,sv.i-1)}playSv()};
 $("svx").onclick=back;
-$("svdel").onclick=function(){var it=sv.items[sv.i];if(!it||!confirm("یہ اسٹیٹس مٹا دیں؟"))return;stopSv();api("/status/delete",{id:it.id}).then(function(){back();loadStatuses()}).catch(function(e){toast(e.message)})};
+$("svdel").onclick=function(){var it=sv.items[sv.i];if(!it)return;stopSv();ask("یہ اسٹیٹس مٹا دیں؟","مٹائیں",true).then(function(y){if(!y){playSv();return}api("/status/delete",{id:it.id}).then(function(){back();loadStatuses()}).catch(function(e){toast(e.message)})})};
 
 /* ---------- settings ---------- */
-var TITLES={main:"سیٹنگز",profile:"پروفائل",privacy:"پرائیویسی",blocked:"بلاک شدہ نمبرز",chats:"چیٹس",about:"ایپ کی معلومات",account:"اکاؤنٹ"};
-function it(ic,t,sub,id){return '<div class="it" data-s="'+id+'"><div class="ic">'+ic+'</div><div class="tx"><b>'+t+"</b><small>"+sub+"</small></div></div>"}
-function renderSet(){var v=S.setStack[S.setStack.length-1];$("settitle").textContent=TITLES[v]||"سیٹنگز";var b=$("setbody");
- if(v==="main"){b.innerHTML='<div class="row" data-s="profile" style="padding:16px">'+avHtml(S.me,64)+'<div class="mid"><div class="t" style="font-size:17px">'+esc(S.me.name)+'</div><div class="s">'+esc(S.me.about)+'</div><div class="s" dir="ltr" style="text-align:right;color:#075E54">'+esc(S.me.phone)+"</div></div></div><div class=sec>"+it("🔒","پرائیویسی","لاسٹ سین، DP، بائیو، ریڈ رسیپٹس","privacy")+it("🚫","بلاک شدہ نمبرز","بلاک لسٹ دیکھیں اور بدلیں","blocked")+it("💬","چیٹس","آواز، نوٹیفکیشن، تمام چیٹس صاف کریں","chats")+it("👤","اکاؤنٹ","لاگ آؤٹ، اکاؤنٹ ڈیلیٹ","account")+it("ℹ️","ایپ کی معلومات","SSA - شمشیر أسلم","about")+'</div><div style="text-align:center;padding:24px;background:#f7f8f8"><div style="font-size:12px;color:#8696a0">from</div><div style="font-weight:800;color:#075E54;letter-spacing:1px">SHAMSHER ASLAM (شمشیر أسلم)</div></div>'}
- else if(v==="profile"){b.innerHTML='<div class="form"><div style="display:flex;justify-content:center"><label style="cursor:pointer"><div class="av big" id="pdp">'+(S.me.dp?'<img src="'+esc(S.me.dp)+'" alt="">':esc(S.me.name.charAt(0)))+'</div><input type="file" id="pdpin" accept="image/*" hidden></label></div><div style="text-align:center;font-size:12px;color:#075E54;margin-top:6px">تصویر بدلنے کے لیے دبائیں</div><label>نام</label><input id="pn" maxlength="40" value="'+esc(S.me.name)+'"><label>بائیو</label><input id="pa" maxlength="140" value="'+esc(S.me.about)+'"><label>فون نمبر</label><input value="'+esc(S.me.phone)+'" disabled dir="ltr" style="text-align:left;background:#f4f5f6"><div class="err" id="perr"></div><button class="btn" id="psave">محفوظ کریں</button></div>';
+var TKEY={main:"settings",profile:"profile",privacy:"privacy",blocked:"blocked",starred:"starred",chats:"chatsS",appearance:"appearance",notif:"notif",storage:"storage",access:"access",lang:"lang",help:"help",account:"account",about:"about"};
+function it(ic,k,id){return '<div class="it" data-s="'+id+'"><div class="ic">'+ic+'</div><div class="tx"><b>'+esc(tr(k))+"</b><small>"+esc(tr(k+"_s"))+"</small></div></div>"}
+var WALLS=["","#e5ddd5","#cfe9d6","#d6e4f5","#f3dce4","#fff3c4","#2b3a42"];
+function sel3(id,opts){return '<select id="'+id+'">'+opts.map(function(o){return '<option value="'+o[0]+'">'+esc(o[1])+"</option>"}).join("")+"</select>"}
+function invite(){var url="https://mumuhammadshamsherali123-arch.github.io/ssa-chat/",txt="SSA پر مجھ سے بات کریں: "+url+"\nAndroid ایپ: https://github.com/mumuhammadshamsherali123-arch/ssa-android/releases/download/latest-build/ssa.apk";if(navigator.share)navigator.share({title:"SSA",text:txt}).catch(function(){});else{try{navigator.clipboard.writeText(txt);toast("لنک کاپی ہو گیا")}catch(e){openM('<p dir="ltr" style="word-break:break-all;font-size:13px">'+esc(txt)+"</p>")}}}
+function renderSet(){var v=S.setStack[S.setStack.length-1];$("settitle").textContent=tr(TKEY[v]||"settings");var b=$("setbody");
+ if(v==="main"){b.innerHTML='<div class="row" data-s="profile" style="padding:16px">'+avHtml(S.me,64)+'<div class="mid"><div class="t" style="font-size:17px">'+esc(S.me.name)+'</div><div class="s">'+esc(S.me.about)+'</div><div class="s" dir="ltr" style="text-align:right;color:#128C7E">'+esc(S.me.phone)+"</div></div></div><div class=sec>"+it("🔒","privacy","privacy")+it("🚫","blocked","blocked")+it("⭐","starred","starred")+it("💬","chatsS","chats")+it("🎨","appearance","appearance")+it("🔔","notif","notif")+it("💾","storage","storage")+it("♿","access","access")+it("🌐","lang","lang")+it("❓","help","help")+it("👥","invite","invite")+it("⬇️","update","update")+it("👤","account","account")+it("ℹ️","about","about")+'</div><div style="text-align:center;padding:24px"><div style="font-size:12px;color:#8696a0">from</div><div style="font-weight:800;color:#128C7E;letter-spacing:1px">SHAMSHER ASLAM (شمشیر أسلم)</div></div>'}
+ else if(v==="profile"){b.innerHTML='<div class="form"><div style="display:flex;justify-content:center"><label style="cursor:pointer"><div class="av big" id="pdp">'+(S.me.dp?'<img src="'+esc(S.me.dp)+'" alt="">':esc(S.me.name.charAt(0)))+'</div><input type="file" id="pdpin" accept="image/*" hidden></label></div><div style="text-align:center;font-size:12px;color:#128C7E;margin-top:6px">تصویر بدلنے کے لیے دبائیں</div><label>نام</label><input id="pn" maxlength="40" value="'+esc(S.me.name)+'"><label>بائیو</label><input id="pa" maxlength="140" value="'+esc(S.me.about)+'"><label>فون نمبر</label><input value="'+esc(S.me.phone)+'" disabled dir="ltr" style="text-align:left;opacity:.7"><div class="err" id="perr"></div><button class="btn" id="psave">محفوظ کریں</button></div>';
   var ndp=S.me.dp;$("pdpin").onchange=function(){var f=this.files[0];if(!f)return;compress(f,256,.75).then(function(d){ndp=d;avatar($("pdp"),{dp:d})}).catch(function(){toast("تصویر نہیں کھلی")})};
-  $("psave").onclick=function(){var bt=this;bt.disabled=true;api("/profile",{name:$("pn").value,about:$("pa").value,dp:ndp}).then(function(d){S.me=d.me;toast("محفوظ ہو گیا");S.setStack.pop();renderSet()}).catch(function(e){$("perr").textContent=e.message}).then(function(){bt.disabled=false})}}
- else if(v==="privacy"){var p=S.privacy||{};var sel=function(id,val){return '<select id="'+id+'"><option value="everyone">سب</option><option value="contacts">میرے رابطے</option><option value="nobody">کوئی نہیں</option></select>'};
-  b.innerHTML='<div class="sec"><div class="it"><div class="tx"><b>لاسٹ سین اور آن لائن</b><small>کون دیکھ سکتا ہے</small></div>'+sel("pv1")+'</div><div class="it"><div class="tx"><b>پروفائل فوٹو</b><small>آپ کی DP کون دیکھے</small></div>'+sel("pv2")+'</div><div class="it"><div class="tx"><b>بائیو</b><small>آپ کا بائیو کون دیکھے</small></div>'+sel("pv3")+'</div><div class="it"><div class="tx"><b>ریڈ رسیپٹس (بلیو ٹِک)</b><small>بند کریں تو آپ دوسروں کے بھی نہیں دیکھ سکیں گے</small></div><input type="checkbox" id="pv4"></div></div><div class="empty" style="font-size:12px">"میرے رابطے" سے مراد وہ لوگ جن سے آپ کی چیٹ ہو چکی ہے۔</div>';
+  $("psave").onclick=function(){var bt=this;bt.disabled=true;api("/profile",{name:$("pn").value,about:$("pa").value,dp:ndp}).then(function(d){S.me=d.me;toast("محفوظ ہو گیا");S.setStack.pop();if(!S.setStack.length)S.setStack=["main"];renderSet()}).catch(function(e){$("perr").textContent=e.message}).then(function(){bt.disabled=false})}}
+ else if(v==="privacy"){var p=S.privacy||{};var o3=[["everyone","سب"],["contacts","میرے رابطے"],["nobody","کوئی نہیں"]];
+  b.innerHTML='<div class="sec"><div class="it"><div class="tx"><b>لاسٹ سین اور آن لائن</b><small>کون دیکھ سکتا ہے</small></div>'+sel3("pv1",o3)+'</div><div class="it"><div class="tx"><b>پروفائل فوٹو</b><small>آپ کی DP کون دیکھے</small></div>'+sel3("pv2",o3)+'</div><div class="it"><div class="tx"><b>بائیو</b><small>آپ کا بائیو کون دیکھے</small></div>'+sel3("pv3",o3)+'</div><div class="it"><div class="tx"><b>ریڈ رسیپٹس (بلیو ٹِک)</b><small>بند کریں تو آپ دوسروں کے بھی نہیں دیکھ سکیں گے</small></div><input type="checkbox" id="pv4"></div></div><div class="empty" style="font-size:12px">"میرے رابطے" سے مراد وہ لوگ جن سے آپ کی چیٹ ہو چکی ہے۔</div>';
   $("pv1").value=p.lastSeen||"everyone";$("pv2").value=p.dp||"everyone";$("pv3").value=p.about||"everyone";$("pv4").checked=p.readReceipts!==false;
   var save=function(){api("/profile",{privacy:{lastSeen:$("pv1").value,dp:$("pv2").value,about:$("pv3").value,readReceipts:$("pv4").checked}}).then(function(d){S.privacy=d.privacy;toast("محفوظ ہو گیا")}).catch(function(e){toast(e.message)})};["pv1","pv2","pv3","pv4"].forEach(function(i){$(i).onchange=save})}
- else if(v==="blocked"){b.innerHTML='<div class="empty">لوڈ ہو رہا ہے…</div>';api("/blocked").then(function(d){if(S.setStack[S.setStack.length-1]!=="blocked")return;b.innerHTML=d.users.length?d.users.map(function(u){return '<div class="row">'+avHtml(u)+'<div class="mid"><div class="t">'+esc(u.name)+'</div><div class="s" dir="ltr" style="text-align:right">'+esc(u.phone)+'</div></div><button class="btn gray" style="width:auto;margin:0;padding:6px 14px;font-size:13px" data-ub="'+esc(u.id)+'">اَن بلاک</button></div>'}).join(""):'<div class="empty">کوئی نمبر بلاک نہیں۔<br>کسی چیٹ کے ⋮ مینو سے بلاک کر سکتے ہیں۔</div>'}).catch(function(e){b.innerHTML='<div class="empty">'+esc(e.message)+"</div>"})}
- else if(v==="chats"){b.innerHTML='<div class="sec"><div class="it"><div class="tx"><b>پیغام کی آواز</b><small>نیا پیغام آنے پر بیپ</small></div><input type="checkbox" id="cs1"></div><div class="it"><div class="tx"><b>نوٹیفکیشن</b><small>ایپ کھلی ہو مگر پس منظر میں</small></div><input type="checkbox" id="cs2"></div><div class="it" id="clrall"><div class="ic">🧹</div><div class="tx"><b style="color:#d32f2f">تمام چیٹس صاف کریں</b><small>آپ کے لیے تمام پیغامات مٹ جائیں گے</small></div></div></div>';
-  $("cs1").checked=ls("ssa_sound")!=="0";$("cs2").checked=ls("ssa_notif")!=="0";$("cs1").onchange=function(){ls("ssa_sound",this.checked?"1":"0")};$("cs2").onchange=function(){ls("ssa_notif",this.checked?"1":"0");if(this.checked&&"Notification" in window&&Notification.permission==="default")Notification.requestPermission()};
-  $("clrall").onclick=function(){if(confirm("تمام چیٹس صاف کر دیں؟ یہ واپس نہیں ہوگا۔"))api("/clear",{}).then(function(){S.chats=[];toast("تمام چیٹس صاف ہو گئیں")}).catch(function(e){toast(e.message)})}}
- else if(v==="account"){b.innerHTML='<div class="form"><button class="btn gray" id="lo">لاگ آؤٹ</button><label style="margin-top:28px;color:#d32f2f">اکاؤنٹ ہمیشہ کے لیے ڈیلیٹ کریں</label><input id="dpw" type="password" placeholder="پاس ورڈ لکھیں" dir="ltr" style="text-align:left"><div class="err" id="derr"></div><button class="btn red" id="dacc" style="margin-top:6px">اکاؤنٹ ڈیلیٹ کریں</button><div style="font-size:12px;color:#667781;margin-top:10px;line-height:1.9">آپ کے تمام پیغامات، اسٹیٹس اور پروفائل مٹ جائیں گے۔</div></div>';
-  $("lo").onclick=function(){if(confirm("لاگ آؤٹ کریں؟"))doLogout()};
-  $("dacc").onclick=function(){if(!$("dpw").value)return $("derr").textContent="پاس ورڈ لکھیں۔";if(!confirm("آخری تصدیق: اکاؤنٹ ڈیلیٹ کر دیں؟"))return;api("/delete-account",{password:$("dpw").value}).then(function(){doLogout(true);toast("اکاؤنٹ ڈیلیٹ ہو گیا")}).catch(function(e){$("derr").textContent=e.message})}}
- else if(v==="about"){b.innerHTML='<div style="text-align:center;padding:30px 20px"><img src="icon-192.png" width="96" height="96" style="border-radius:24px" alt="SSA"><h2 style="color:#075E54;margin:10px 0 2px">SSA</h2><div style="color:#667781;font-size:13px">ورژن 1.0</div><p style="line-height:2;font-size:14px;color:#333">اپنے لوگوں سے بات کرنے کی ایپ: پیغام، تصویر، اسٹیٹس، آواز اور ویڈیو کال۔<br>بنانے والا: <b>شمشیر أسلم</b></p><p style="font-size:12px;color:#8696a0;line-height:1.9">نوٹ: پیغامات ہماری سرور پر محفوظ ہوتے ہیں اور end-to-end encrypted نہیں ہیں۔</p></div>'}}
-$("setbody").onclick=function(e){var ub=e.target.closest("[data-ub]");if(ub){api("/block",{id:ub.dataset.ub,on:false}).then(function(){renderSet();loadChats(true)}).catch(function(x){toast(x.message)});return}var r=e.target.closest("[data-s]");if(!r)return;S.setStack.push(r.dataset.s);renderSet()};
+ else if(v==="blocked"){b.innerHTML='<div class="empty">…</div>';api("/blocked").then(function(d){if(S.setStack[S.setStack.length-1]!=="blocked")return;b.innerHTML=d.users.length?d.users.map(function(u){return '<div class="row">'+avHtml(u)+'<div class="mid"><div class="t">'+esc(u.name)+'</div><div class="s" dir="ltr" style="text-align:right">'+esc(u.phone)+'</div></div><button class="btn gray" style="width:auto;margin:0;padding:6px 14px;font-size:13px" data-ub="'+esc(u.id)+'">اَن بلاک</button></div>'}).join(""):'<div class="empty">کوئی نمبر بلاک نہیں۔<br>کسی چیٹ کے ⋮ مینو سے بلاک کر سکتے ہیں۔</div>'}).catch(function(e){b.innerHTML='<div class="empty">'+esc(e.message)+"</div>"})}
+ else if(v==="starred"){b.innerHTML='<div class="empty">…</div>';api("/starred").then(function(d){if(S.setStack[S.setStack.length-1]!=="starred")return;b.innerHTML=d.items.length?d.items.map(function(x){return '<div class="row" data-open="'+esc(x.chat.key)+'"><div style="font-size:22px;width:42px;text-align:center">⭐</div><div class="mid"><div class="t">'+esc(x.from)+(x.chat.group?" ‹ "+esc(x.chat.name):"")+'</div><div class="s">'+esc(preview(x.m))+'</div></div><div class="meta">'+dayLabel(x.m.ts)+"<br>"+hm(x.m.ts)+"</div></div>"}).join(""):'<div class="empty">کوئی ستارہ لگا پیغام نہیں۔<br>کسی پیغام کو دبا کر ⭐ لگائیں۔</div>'}).catch(function(e){b.innerHTML='<div class="empty">'+esc(e.message)+"</div>"})}
+ else if(v==="chats"){b.innerHTML='<div class="sec"><div class="it" id="clrall"><div class="ic">🧹</div><div class="tx"><b style="color:#d32f2f">تمام چیٹس صاف کریں</b><small>آپ کے لیے تمام پیغامات مٹ جائیں گے</small></div></div></div>';
+  $("clrall").onclick=function(){ask("تمام چیٹس صاف کر دیں؟ یہ واپس نہیں ہوگا۔","صاف کریں",true).then(function(y){if(y)api("/clear",{}).then(function(){S.chats=[];toast("تمام چیٹس صاف ہو گئیں")}).catch(function(e){toast(e.message)})})}}
+ else if(v==="appearance"){b.innerHTML='<div class="sec"><div class="it"><div class="tx"><b>'+esc(tr("theme"))+"</b></div>"+sel3("ap1",[["auto",tr("auto")],["light",tr("light")],["dark",tr("dark")]])+'</div><div class="it"><div class="tx"><b>'+esc(tr("fsize"))+"</b></div>"+sel3("ap2",[["0",tr("small")],["1",tr("medium")],["2",tr("large")]])+'</div><div style="padding:12px 16px"><b style="font-size:14px">'+esc(tr("wall"))+'</b><div class="sw" id="apw" style="flex-wrap:wrap">'+WALLS.map(function(c){return '<i data-c="'+c+'" class="'+((ls("ssa_wall")||"")===c?"on":"")+'" style="background:'+(c||"repeating-linear-gradient(45deg,#e9e3d6,#e9e3d6 4px,#f3efe6 4px,#f3efe6 8px)")+'"></i>'}).join("")+"</div></div></div>";
+  $("ap1").value=ls("ssa_theme")||"auto";$("ap2").value=ls("ssa_fs")||"1";$("ap1").onchange=function(){ls("ssa_theme",this.value);applyTheme()};$("ap2").onchange=function(){ls("ssa_fs",this.value);applyTheme()};
+  $("apw").onclick=function(e){var i=e.target.closest("i");if(!i)return;ls("ssa_wall",i.dataset.c);applyWall();this.querySelectorAll("i").forEach(function(x){x.classList.toggle("on",x===i)})}}
+ else if(v==="notif"){b.innerHTML='<div class="sec"><div class="it"><div class="tx"><b>پیغام کی آواز</b><small>نیا پیغام آنے پر بیپ</small></div><input type="checkbox" id="cs1"></div><div class="it"><div class="tx"><b>نوٹیفکیشن</b><small>ایپ کھلی ہو مگر پس منظر میں</small></div><input type="checkbox" id="cs2"></div></div><div class="empty" style="font-size:12px">ایپ مکمل بند ہو تو نوٹیفکیشن نہیں آتا۔</div>';
+  $("cs1").checked=ls("ssa_sound")!=="0";$("cs2").checked=ls("ssa_notif")!=="0";$("cs1").onchange=function(){ls("ssa_sound",this.checked?"1":"0")};$("cs2").onchange=function(){ls("ssa_notif",this.checked?"1":"0");if(this.checked&&"Notification" in window&&Notification.permission==="default")Notification.requestPermission()}}
+ else if(v==="storage"){b.innerHTML='<div class="sec"><div class="it"><div class="tx"><b>بھیجی جانے والی تصویر کا معیار</b><small>اعلیٰ معیار میں ڈیٹا زیادہ لگتا ہے</small></div>'+sel3("st1",[["std","عام"],["hi","اعلیٰ"]])+'</div><div class="it" id="st2"><div class="ic">📞</div><div class="tx"><b>کال لاگ صاف کریں</b></div></div><div class="it" id="st3"><div class="ic">🧽</div><div class="tx"><b>ایپ کیش صاف کریں</b><small>پیغامات پر اثر نہیں پڑتا</small></div></div></div>';
+  $("st1").value=ls("ssa_q")==="hi"?"hi":"std";$("st1").onchange=function(){ls("ssa_q",this.value)};
+  $("st2").onclick=function(){ask("کال لاگ صاف کر دیں؟","صاف کریں",true).then(function(y){if(y){ls("ssa_calls",null);toast("صاف ہو گیا")}})};
+  $("st3").onclick=function(){try{caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}).then(function(){toast("کیش صاف ہو گیا")})}catch(e){toast("کیش صاف ہو گیا")}}}
+ else if(v==="access"){b.innerHTML='<div class="sec"><div class="it"><div class="tx"><b>'+esc(tr("fsize"))+"</b></div>"+sel3("ac1",[["0",tr("small")],["1",tr("medium")],["2",tr("large")]])+'</div><div class="it"><div class="tx"><b>'+esc(tr("hc"))+'</b></div><input type="checkbox" id="ac2"></div><div class="it"><div class="tx"><b>'+esc(tr("rm"))+'</b></div><input type="checkbox" id="ac3"></div></div>';
+  $("ac1").value=ls("ssa_fs")||"1";$("ac2").checked=ls("ssa_hc")==="1";$("ac3").checked=ls("ssa_rm")==="1";$("ac1").onchange=function(){ls("ssa_fs",this.value);applyTheme()};$("ac2").onchange=function(){ls("ssa_hc",this.checked?"1":"0");applyTheme()};$("ac3").onchange=function(){ls("ssa_rm",this.checked?"1":"0");applyTheme()}}
+ else if(v==="lang"){var LG=[["ur","اردو"],["hi","हिन्दी"],["en","English"]];b.innerHTML='<div class="sec">'+LG.map(function(l){return '<div class="it" data-l="'+l[0]+'"><div class="tx"><b>'+l[1]+'</b></div><span style="font-size:20px">'+(S.lang===l[0]?"✅":"")+"</span></div>"}).join("")+'</div><div class="empty" style="font-size:12px">بنیادی مینو اور سیٹنگز تینوں زبانوں میں بدلتے ہیں۔ پیغامات اور باقی ہدایات ابھی اردو میں ہیں۔</div>'}
+ else if(v==="help"){b.innerHTML='<div style="padding:18px;line-height:2;font-size:14px"><b>اکثر پوچھے جانے والے سوالات</b><p><b>پاس ورڈ بھول گیا؟</b><br>لاگ اِن اسکرین پر "پاس ورڈ بھول گئے؟" دبائیں اور رجسٹریشن کے وقت ملا ریکوری کوڈ ڈالیں۔</p><p><b>پیغام نہیں جا رہا؟</b><br>انٹرنیٹ دیکھیں۔ سرور سویا ہو تو پہلی بار 1 منٹ لگ سکتا ہے۔</p><p><b>پیغام خود مٹانا؟</b><br>چیٹ کے ⋮ مینو میں "غائب ہونے والے پیغامات" چالو کریں۔</p><p><b>رائے یا مسئلہ بتانا؟</b><br>ایپ بنانے والے شمشیر أسلم سے رابطہ کریں۔</p></div>'}
+ else if(v==="account"){b.innerHTML='<div class="sec"><div class="it" id="ac1b"><div class="ic">🔑</div><div class="tx"><b>پاس ورڈ بدلیں</b></div></div><div class="it" id="ac2b"><div class="ic">🛟</div><div class="tx"><b>نیا ریکوری کوڈ بنائیں</b><small>پرانا کوڈ بیکار ہو جائے گا</small></div></div><div class="it" id="ac3b"><div class="ic">🚪</div><div class="tx"><b>لاگ آؤٹ</b></div></div></div><div class="form"><label style="color:#d32f2f">اکاؤنٹ ہمیشہ کے لیے ڈیلیٹ کریں</label><input id="dpw" type="password" placeholder="پاس ورڈ لکھیں" dir="ltr" style="text-align:left"><div class="err" id="derr"></div><button class="btn red" id="dacc" style="margin-top:6px">اکاؤنٹ ڈیلیٹ کریں</button><div style="font-size:12px;color:#667781;margin-top:10px;line-height:1.9">آپ کے تمام پیغامات، اسٹیٹس اور پروفائل مٹ جائیں گے۔</div></div>';
+  $("ac1b").onclick=function(){openM('<h3>پاس ورڈ بدلیں</h3><input id="cp1" type="password" placeholder="پرانا پاس ورڈ" dir="ltr" style="margin-bottom:8px;text-align:left"><input id="cp2" type="password" placeholder="نیا پاس ورڈ (کم از کم 6 حروف)" dir="ltr" style="text-align:left"><div class="err" id="cpe"></div><button class="btn" id="cpg">بدلیں</button>',function(){$("cpg").onclick=function(){var bt=this;bt.disabled=true;api("/password",{old:$("cp1").value,new:$("cp2").value}).then(function(){closeM();toast("پاس ورڈ بدل گیا")}).catch(function(e){$("cpe").textContent=e.message}).then(function(){bt.disabled=false})}})};
+  $("ac2b").onclick=function(){openM('<h3>نیا ریکوری کوڈ</h3><input id="rp1" type="password" placeholder="اپنا پاس ورڈ لکھیں" dir="ltr" style="text-align:left"><div class="err" id="rpe"></div><button class="btn" id="rpg">کوڈ بنائیں</button>',function(){$("rpg").onclick=function(){var bt=this;bt.disabled=true;api("/recovery/new",{password:$("rp1").value}).then(function(r){closeM();showRecovery(r.code)}).catch(function(e){$("rpe").textContent=e.message}).then(function(){bt.disabled=false})}})};
+  $("ac3b").onclick=function(){ask("لاگ آؤٹ کریں؟","لاگ آؤٹ").then(function(y){if(y)doLogout()})};
+  $("dacc").onclick=function(){if(!$("dpw").value)return $("derr").textContent="پاس ورڈ لکھیں۔";ask("آخری تصدیق: اکاؤنٹ ہمیشہ کے لیے ڈیلیٹ کر دیں؟","ڈیلیٹ کریں",true).then(function(y){if(y)api("/delete-account",{password:$("dpw").value}).then(function(){doLogout(true);toast("اکاؤنٹ ڈیلیٹ ہو گیا")}).catch(function(e){$("derr").textContent=e.message})})}}
+ else if(v==="about"){b.innerHTML='<div style="text-align:center;padding:30px 20px"><img src="icon-192.png" width="96" height="96" style="border-radius:24px" alt="SSA"><h2 style="color:#128C7E;margin:10px 0 2px">SSA</h2><div style="color:#667781;font-size:13px">ورژن 1.1</div><p style="line-height:2;font-size:14px">اپنے لوگوں سے بات کرنے کی ایپ: پیغام، گروپ، آواز، تصویر، اسٹیٹس اور کال۔<br>بنانے والا: <b>شمشیر أسلم</b></p><p style="font-size:12px;color:#8696a0;line-height:1.9">نوٹ: پیغامات سرور پر محفوظ ہوتے ہیں اور end-to-end encrypted نہیں ہیں۔</p></div>'}}
+$("setbody").onclick=function(e){var ub=e.target.closest("[data-ub]");if(ub){api("/block",{id:ub.dataset.ub,on:false}).then(function(){renderSet();loadChats(true)}).catch(function(x){toast(x.message)});return}
+ var op=e.target.closest("[data-open]");if(op){openKey(op.dataset.open);return}
+ var lg=e.target.closest("[data-l]");if(lg){S.lang=lg.dataset.l;ls("ssa_lang",S.lang);applyLang();return}
+ var r=e.target.closest("[data-s]");if(!r)return;var k=r.dataset.s;if(k==="invite")return invite();if(k==="update"){location.href="https://github.com/mumuhammadshamsherali123-arch/ssa-android/releases/download/latest-build/ssa.apk";return}S.setStack.push(k);renderSet()};
 
 /* ---------- init ---------- */
-renderAuth();
+applyTheme();applyLang();renderAuth();
 (function(){var t=ls("ssa_token");if(!t){show("auth");return}S.token=t;show("home");api("/me",undefined,{timeout:70000}).then(function(d){S.me=d.me;S.privacy=d.privacy;start()}).catch(function(e){if(e.message!=="auth"){toast("سرور جاگ رہا ہے… دوبارہ کوشش کریں");S.nav=["home"];setTimeout(function(){location.reload()},6000)}})})();
 if("serviceWorker" in navigator)window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
 </script>
