@@ -326,7 +326,7 @@ function onIncoming(m,from,group){var key=chatKey(m),mine=m.a===S.me.id;if(!mine
  if(m.type==="sys"){try{var o=JSON.parse(m.body);if(o.k==="disap"&&inChat){S.disap=o.secs;updHead()}}catch(x){}}
  if(inChat){if(from)S.names[from.id]={name:from.name,phone:from.phone};if(!S.msgs.some(function(x){return x.id===m.id}))S.msgs.push(m);renderMsgs();if(!document.hidden&&!mine&&m.type!=="sys")api("/read",{peer:key}).catch(function(){})}
  else if(!mine&&m.type!=="sys")notify((group&&group.name?group.name+" · ":"")+(from?from.name:"SSA"),m.type==="image"?"📷 تصویر":m.type==="audio"?"🎤 آواز":m.type==="file"?"📎 فائل":m.type==="call"?"📞 کال":m.body);
- if(m.type==="call"&&!mine)incomingCall(m,from);
+ if(m.type==="call"&&!mine)incomingCall(m,from,group);
  loadChats(true)}
 
 /* ---------- chats list ---------- */
@@ -382,7 +382,7 @@ function newGroup(){var mem=[];
 
 /* ---------- chat ---------- */
 function ncol(id){var h=0;for(var i=0;i<id.length;i++)h=(h*31+id.charCodeAt(i))>>>0;return["#128C7E","#c2185b","#6a1b9a","#1565c0","#ef6c00","#2e7d32","#ad1457"][h%7]}
-function openChat(u){S.cur=u;S.reply=null;S.msgs=[];S.names={};S.disap=0;$("msg").value="";$("msg").style.height="auto";$("replybar").style.display="none";$("emo").style.display="none";avatar($("cav"),u);$("cname").textContent=u.name;$("cvid").style.display=$("caud").style.display=u.isGroup?"none":"";updHead();$("chatbg").innerHTML="";go("chat");applyWall();loadMsgs();var c=S.chats.filter(function(x){return x.key===u.id})[0];if(c)c.unread=0;updInput()}
+function openChat(u){S.cur=u;S.reply=null;S.msgs=[];S.names={};S.disap=0;$("msg").value="";$("msg").style.height="auto";$("replybar").style.display="none";$("emo").style.display="none";avatar($("cav"),u);$("cname").textContent=u.name;$("cvid").style.display=$("caud").style.display="";updHead();$("chatbg").innerHTML="";go("chat");applyWall();loadMsgs();var c=S.chats.filter(function(x){return x.key===u.id})[0];if(c)c.unread=0;updInput()}
 function updHead(){if(!S.cur)return;var u=S.cur,ty=S.typingT[u.id]&&Date.now()-S.typingT[u.id]<3000;var st=ty?"ٹائپ کر رہے ہیں…":(u.isGroup?(u.members?u.members.length+" رکن":""):seenText(u));if(S.disap)st+=(st?" · ":"")+"⏱ "+disLabel(S.disap);$("cst").textContent=st;var blk=!u.isGroup&&u.blocked;$("blockbar").style.display=blk?"block":"none";$("inpbar").style.display=blk?"none":"flex";if(blk)$("blockbar").innerHTML="آپ نے یہ نمبر بلاک کیا ہے۔ <a href='#' id='unb' style='color:#075E54;font-weight:700'>اَن بلاک کریں</a>";var ub=$("unb");if(ub)ub.onclick=function(e){e.preventDefault();doBlock(false)}}
 function loadMsgs(quiet){var peer=S.cur&&S.cur.id;if(!peer)return;api("/messages?peer="+encodeURIComponent(peer)).then(function(d){if(!S.cur||S.cur.id!==peer)return;S.msgs=d.messages;S.names=d.names||S.names||{};S.disap=d.disap||0;renderMsgs();updHead();api("/read",{peer:peer}).then(function(){loadChats(true)}).catch(function(){});if(S.cur.isGroup)loadGroup();else api("/user?id="+encodeURIComponent(peer)).then(function(u){if(S.cur&&S.cur.id===peer){S.cur=u.user;avatar($("cav"),S.cur);$("cname").textContent=S.cur.name;updHead()}}).catch(function(){})}).catch(function(e){if(!quiet)toast(e.message)})}
 function loadGroup(){var id=S.cur&&S.cur.id;if(!id||!S.cur.isGroup)return;api("/group?id="+encodeURIComponent(id)).then(function(r){if(!S.cur||S.cur.id!==id)return;S.cur=groupObj(r.group);avatar($("cav"),S.cur);$("cname").textContent=S.cur.name;updHead()}).catch(function(){})}
@@ -476,7 +476,7 @@ function startCall(kind){if(!S.cur)return;if(S.cur.blocked)return toast("پہل�
 $("cvid").onclick=function(){startCall("video")};$("caud").onclick=function(){startCall("audio")};
 function joinCall(room,kind,u){addCall(u,"in",kind);openRoom(room,kind,u)}
 var inc=null;
-function incomingCall(m,from){if(Date.now()-m.ts>6e4)return;inc={m:m,from:from};var c=callOf(m);avatar($("incav"),from);$("incn").textContent=from?from.name:"SSA";$("inck").textContent=c.kind==="video"?"ویڈیو کال آ رہی ہے…":"آواز کی کال آ رہی ہے…";$("inc").style.display="flex";clearInterval(window._ring);var n=0;window._ring=setInterval(function(){beep();if(++n>12)dismissInc()},1500);if(navigator.vibrate)navigator.vibrate([300,150,300])}
+function incomingCall(m,from,group){if(Date.now()-m.ts>6e4)return;inc={m:m,from:from};var c=callOf(m);avatar($("incav"),from);$("incn").textContent=(group&&group.name?group.name+" · ":"")+(from?from.name:"SSA");$("inck").textContent=c.kind==="video"?"ویڈیو کال آ رہی ہے…":"آواز کی کال آ رہی ہے…";$("inc").style.display="flex";clearInterval(window._ring);var n=0;window._ring=setInterval(function(){beep();if(++n>12)dismissInc()},1500);if(navigator.vibrate)navigator.vibrate([300,150,300])}
 function dismissInc(){clearInterval(window._ring);$("inc").style.display="none";inc=null}
 $("incn2").onclick=dismissInc;
 $("incy").onclick=function(){if(!inc)return;var c=callOf(inc.m),f=inc.from||{id:inc.m.a,name:"SSA",dp:""};dismissInc();joinCall(c.room,c.kind,f)};
